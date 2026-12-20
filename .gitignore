@@ -1,0 +1,5 @@
+/sdk/
+/replays/
+node_modules/
+.env*
+*.dpapi
