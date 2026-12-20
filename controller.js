@@ -1,4 +1,4 @@
-// Iris Rail v4 / Armor S3.0.1, developed with OpenAI Codex.
+// Iris Rail v5 / Armor S3.0.1, developed with OpenAI Codex.
 // No network, opponent metadata or replay access. Reset all match state in hello.
 globalThis.controller = (() => {
   // The main tank contests objectives while the launcher uses shared sight.
@@ -12,7 +12,7 @@ globalThis.controller = (() => {
     steer:Math.round(F*unit(diff(u.heading,angle)/spec.turnRate)),
     throttle:Math.round(F*speed)
   });
-  let formationUntil,terrainMap,rules,home,mid,px,py,hx,hy,W,H,open,fields,plans;
+  let formationUntil,terrainMap,rules,home,mid,centreIndex,px,py,hx,hy,W,H,open,fields,plans;
   function field(p){
     // Reverse search. No diagonal shortcuts through building corners.
     const d=new Uint16Array(W*H); d.fill(65535);
@@ -35,6 +35,7 @@ globalThis.controller = (() => {
     home={x:(h.map.spawns[h.side][0]+.5)*F,y:(h.map.spawns[h.side][1]+.5)*F};
     const points=h.objectives;
     mid=points.reduce((p,q)=>q.weight>p.weight?q:p);
+    centreIndex=points.indexOf(mid);
     hx=(mid.x-home.x)/F/dist(mid,home);hy=(mid.y-home.y)/F/dist(mid,home);
     px=-hy;py=hx;
     open=new Uint8Array(W*H);
@@ -118,8 +119,15 @@ globalThis.controller = (() => {
     const anchor=stolen&&o.tick%930>510?stolen:mid;
     let dx=anchor.x/F+side*px+depth*hx-u.x/F;
     let dy=anchor.y/F+side*py+depth*hy-u.y/F;
-    const danger=o.contacts.filter(e=>e.kind==="scout"||e.kind==="apc"||(escort&&e.kind==="missile")).sort((a,b)=>dist(a,u)-dist(b,u))[0];
-    if(danger&&dist(u,danger)<(escort?22:20)){
+    // Compare squared Q16 distances. Math.hypot can break geometric ties
+    // differently in different runtimes. Keep contact order for equal ranges.
+    let danger,nearest=((escort?22:20)*F)**2;
+    for(const e of o.contacts){
+      if(e.kind!=="scout"&&e.kind!=="apc"&&!(escort&&e.kind==="missile"))continue;
+      const d2=(e.x-u.x)**2+(e.y-u.y)**2;
+      if(d2<nearest){danger=e;nearest=d2}
+    }
+    if(danger){
       dx=(u.x-danger.x)/F;dy=(u.y-danger.y)/F;
     }
     const a=bearing(dx,dy),v=Math.hypot(dx,dy)<2?0:Math.abs(diff(u.heading,a))>480?0:1;
@@ -170,6 +178,34 @@ globalThis.controller = (() => {
     });
   }
 
+  // A spotter can see around a building. Check the tank's own firing line
+  // to the predicted intercept, stepping across grid edges in travel order.
+  function blockedShot(u,x,y){
+    let i=u.x>>16,j=u.y>>16;
+    const dx=x-u.x,dy=y-u.y,ix=Math.sign(dx),iy=Math.sign(dy);
+    if(x<0||x>=W*F||y<0||y>=H*F)return true;
+    const origin=j*W+i,end=(y>>16)*W+(x>>16);
+    const muzzle=terrainMap.heights[origin]+rules.units.mbt.eyeHeight;
+    const target=(terrainMap.ground||terrainMap.heights)[end]+3;
+    let tx=dx?((i+(ix>0))*F-u.x)/dx:Infinity;
+    let ty=dy?((j+(iy>0))*F-u.y)/dy:Infinity;
+    const sx=F/Math.abs(dx),sy=F/Math.abs(dy);
+    while(Math.min(tx,ty)<1){
+      const entry=Math.min(tx,ty);
+      if(tx===entry){i+=ix;tx+=sx}
+      if(ty===entry){j+=iy;ty+=sy}
+      const k=j*W+i,tile=terrainMap.terrain[k];
+      if(tile===6)return true; // Ruins always block direct fire.
+      if(tile===8){
+        // Check the lowest point of the nominal shot over the building.
+        const t=target<muzzle?Math.min(tx,ty,1):entry;
+        if(terrainMap.heights[k]>muzzle+(target-muzzle)*t)return true;
+      }
+    }
+    return false;
+  }
+  const launchable=(g,d)=>d>g.minRange/F+1.3&&d<g.maxRange/F-1.3;
+
   function command(o,u,team){
     if(!o.canMove)return {id:u.id};
     if(u.kind==="drone")return air(o,u);
@@ -179,19 +215,34 @@ globalThis.controller = (() => {
     // the center sooner if the only contacts are aircraft and launchers.
     const mem=plans[u.id];
     if(o.contacts.some(e=>e.kind==='apc'))mem.armorCar=true;
+    // Repeated contact refreshes formationUntil. Don't wait indefinitely
+    // outside an enemy-held centre when behind and between shots.
+    const contest=!rocket&&o.tick>=rules.objectives.centreOpensAt+100&&
+      o.objectives[centreIndex].owner===1-o.side&&o.score[o.side]<o.score[1-o.side];
     const wait=!fast&&!mem.armorCar;
     const pick={id:u.id};
-    let best,high=-Infinity;
+    let best,high=-Infinity,alternate,altScore=-Infinity,nearbyTanks=0;
     for(const e of o.contacts){
       const flying=e.kind==="drone";
       if(flying&&!rocket)continue;
       const d=dist(e,u),within=(d*F>=g.minRange&&d*F<=g.maxRange);
+      if(contest&&e.kind==="mbt"&&within)nearbyTanks++;
       // The tank favors its own line of sight. The launcher prefers to
       // finish a lock instead of restarting on every fresh contact.
       const score=(!rocket&&e.seenBy.includes(u.id)?42:0)+(within?75:0)
         +(flying?24:0)+(e.kind==="missile"?30:0)+(e.kind==="scout"?16:0)
         -e.hpFrac/F*12-d*.42+(e.id===u.lockTarget?48:0);
       if(score>high){high=score;best=e}
+      if(rocket&&launchable(g,d)&&score>altScore){altScore=score;alternate=e}
+    }
+    // Give a lock near a launch boundary half a second to move back in.
+    // If still stuck when ready, start locking a reachable alternative.
+    if(rocket){
+      const stalled=alternate&&best.id===u.lockTarget&&u.ammo!==0&&u.reload<=1&&
+        u.lockTicks+1>=g.lockTicks&&!launchable(g,dist(best,u));
+      if(!stalled)mem.stuckTarget=null;
+      else if(mem.stuckTarget!==best.id){mem.stuckTarget=best.id;mem.since=o.tick}
+      else if(o.tick-mem.since>=10)best=alternate;
     }
     const d=best?dist(best,u):Infinity;
     let hold=false;
@@ -199,13 +250,12 @@ globalThis.controller = (() => {
       pick.target=best.id;
       const ready=u.reload<=1&&u.ammo!==0&&u.lockTarget===best.id&&u.lockTicks+1>=g.lockTicks;
       // Leave 1.3 tiles for motion between observation and launch.
-      if(ready&&d>g.minRange/F+1.3&&d<g.maxRange/F-1.3&&lockWindow(o,best,team)){
+      if(ready&&launchable(g,d)&&lockWindow(o,best,team)){
         pick.fire=true;
       }
       hold=d<(fast?34:36) && d>9 && u.ammo!==0;
     }else if(best){
       // Make the final approach between shots, brake for the next shot.
-      hold=d<(wait?28:17)||(d<g.maxRange/F&&u.reload<10);
       const t=Math.ceil(Math.max(0,d*F-s.radius)/g.shellSpeed);
       const ax=Math.round(best.x+best.speed*t*Math.cos(best.heading*rad));
       const ay=Math.round(best.y+best.speed*t*Math.sin(best.heading*rad));
@@ -217,7 +267,12 @@ globalThis.controller = (() => {
         return q>0&&q<r2&&(x*yy-y*xx)**2<.63*r2;
       });
       pick.aimAt=[ax,ay];
-      if(u.ammo!==0&&u.reload<=1&&aligned&&d*F<g.maxRange&&clearShot)pick.fire=true;
+      const lane=u.ammo!==0&&u.reload<10&&d*F<g.maxRange&&clearShot&&!blockedShot(u,ax,ay);
+      // Keep moving to the objective between shots, including when a
+      // building blocks the shared sighting. drive() brakes at the centre.
+      // Avoid a forced push into multiple tanks in gun range.
+      hold=contest&&nearbyTanks<2?lane:d<(wait?28:17)||(d<g.maxRange/F&&u.reload<10);
+      if(lane&&u.reload<=1&&aligned)pick.fire=true;
     }
     // Pause on a short break in shared sight before following the tank.
     if(rocket&&best&&d<38){mem.keep=o.tick+(fast?0:90);}

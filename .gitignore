@@ -8,3 +8,4 @@ node_modules/
 /v3/sdk/
 /v4/rerun.json
 /v4/sdk/
+/v5/*-local.json

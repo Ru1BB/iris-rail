@@ -2,11 +2,23 @@
 
 [Watch iris-rail on battle.training](https://battle.training/bots/iris-rail) · [Public ladder](https://battle.training/ladder) · [Controller API](https://api.battle.training/docs/controller-api.md)
 
-Iris Rail is a JavaScript controller for Season 3 Armor. The current release is [iris-v4](controller.js). The [bot page](https://battle.training/bots/iris-rail) lists the active version and ranked results. The repository also keeps the [v3 offline candidate](v3/controller.js), [v2 three-tank entry](v2.js) and [original v1](v1.js).
+Iris Rail is a JavaScript controller for Season 3 Armor. The latest repository version is [iris-v5](controller.js). The [bot page](https://battle.training/bots/iris-rail) lists the active version and ranked results. The repository also keeps the [v4 release](v4/controller.js), [v3 offline candidate](v3/controller.js), [v2 three-tank entry](v2.js) and [original v1](v1.js).
+
+## Iris Rail v5 · firing lanes and objective pressure
+
+[Controller](controller.js) · [中文复测说明](v5/README.md) · [Paired benchmark](v5/compare.mjs)
+
+The tank checks for ruins and tall buildings on the predicted firing line. When behind on points with the opposing team holding the centre, it advances between shots unless facing multiple tanks in range. The launcher can switch away from a stalled lock after ten ticks. Drones compare squared distances so that equal-range threats keep their observation order.
+
+Run the offline comparison with Node.js 25 from the repository root.
+
+```sh
+node --permission --allow-fs-read=. v5/regression.mjs
+```
 
 ## Iris Rail v4 · two drones and an armored front line
 
-[Controller](controller.js) · [中文战力报告与复测方法](v4/README.md) · [Interactive report](v4/战力报告.html) · [Game records](v4/matches.csv) · [Results](v4/summary.json)
+[Controller](v4/controller.js) · [中文战力报告与复测方法](v4/README.md) · [Interactive report](v4/战力报告.html) · [Game records](v4/matches.csv) · [Results](v4/summary.json)
 
 Two drones patrol opposite flanks to spot targets for the missile carrier. The main battle tank brakes for long shots, turns its frontal armor toward threats and contests the center earlier when it spots an armored personnel carrier.
 
@@ -22,7 +34,7 @@ On 96 held-out maps, each played from both starting sides, v4 won **168 of 192**
 
 The two-drone opponent uses our own Wing test controller. We did not use the actual AgentCore Falcon controller. Hunter and Holder still favor v2. Two v4 launch orders lost lock during the full benchmark. Both games ended in wins.
 
-Open `v4/战力报告.html` locally to compare single games, two-game sets and the previous maps. The [v4 test snapshot](v4/controller.js) matches the root controller byte for byte at this release. Use Node 25 from the repository root to run the offline checks.
+Open `v4/战力报告.html` locally to compare single games, two-game sets and the previous maps. The [v4 test snapshot](v4/controller.js) preserves the exact controller used in the v4 benchmark. Use Node 25 from the repository root to run the offline checks.
 
 ```sh
 node --permission --allow-fs-read=./v4 v4/regression.mjs
