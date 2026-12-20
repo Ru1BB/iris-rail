@@ -10,10 +10,13 @@ Iris Rail is a JavaScript controller for Season 3 Armor. The latest repository v
 
 The tank checks for ruins and tall buildings on the predicted firing line. When behind on points with the opposing team holding the centre, it advances between shots unless facing multiple tanks in range. The launcher can switch away from a stalled lock after ten ticks. Drones compare squared distances so that equal-range threats keep their observation order.
 
+On [32 fresh maps](v5/results/fresh.json) with both starting sides against five common opponents, v5 won 302 of 320 games and v4 won 299. Losses to locked objective leads fell from nine to six. Both versions lost 11 games to elimination. In separate matches against v2, v5 lost two games that v4 won. These local results do not predict ranked performance.
+
 Run the offline comparison with Node.js 25 from the repository root.
 
 ```sh
 node --permission --allow-fs-read=. v5/regression.mjs
+node --permission --allow-fs-read=. v5/summarize.mjs
 ```
 
 ## Iris Rail v4 · two drones and an armored front line
