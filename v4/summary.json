@@ -1,0 +1,2531 @@
+{
+  "versions": {
+    "v2": "b557fd289bb17f9a2ceea6f0d9dcde6723fd8667bdb07f5b76ffcb57169036c0",
+    "wing": "7c5d6813c7e3a76779cb97566c5bcfce2171c46603cef3e7a11410bde47a1468",
+    "v3": "7163e0db4342389752278c5027343afb63008fe0cd4c4ecc46161ac74cf8b60c",
+    "controller": "ed6dd4ae441143fafb74d9dff25f695bfbc1128ac473c640e11f04ee2e784300"
+  },
+  "verified": 3846,
+  "test": {
+    "verified": 3456,
+    "maps": {
+      "nature": 70,
+      "bridge": 7,
+      "city": 19
+    },
+    "totals": {
+      "v2 vs brawler": {
+        "W": 192,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs house": {
+        "W": 753,
+        "D": 0,
+        "L": 15,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs common": {
+        "W": 786,
+        "D": 0,
+        "L": 174,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs duo": {
+        "W": 33,
+        "D": 0,
+        "L": 159,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs priority": {
+        "W": 410,
+        "D": 0,
+        "L": 166,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs holder": {
+        "W": 189,
+        "D": 0,
+        "L": 3,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs hunter": {
+        "W": 188,
+        "D": 0,
+        "L": 4,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs random": {
+        "W": 184,
+        "D": 0,
+        "L": 8,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v3 vs brawler": {
+        "W": 170,
+        "D": 0,
+        "L": 22,
+        "refused": 0,
+        "launched": 1311,
+        "hits": 1279,
+        "airLostEarly": 11
+      },
+      "v3 vs house": {
+        "W": 599,
+        "D": 0,
+        "L": 169,
+        "refused": 0,
+        "launched": 4524,
+        "hits": 4419,
+        "airLostEarly": 131
+      },
+      "v3 vs common": {
+        "W": 745,
+        "D": 0,
+        "L": 215,
+        "refused": 0,
+        "launched": 5053,
+        "hits": 4945,
+        "airLostEarly": 317
+      },
+      "v3 vs duo": {
+        "W": 146,
+        "D": 0,
+        "L": 46,
+        "refused": 0,
+        "launched": 529,
+        "hits": 526,
+        "airLostEarly": 186
+      },
+      "v3 vs priority": {
+        "W": 394,
+        "D": 0,
+        "L": 182,
+        "refused": 0,
+        "launched": 2699,
+        "hits": 2656,
+        "airLostEarly": 274
+      },
+      "v3 vs holder": {
+        "W": 159,
+        "D": 0,
+        "L": 33,
+        "refused": 0,
+        "launched": 1291,
+        "hits": 1273,
+        "airLostEarly": 19
+      },
+      "v3 vs hunter": {
+        "W": 89,
+        "D": 0,
+        "L": 103,
+        "refused": 0,
+        "launched": 879,
+        "hits": 857,
+        "airLostEarly": 69
+      },
+      "v3 vs random": {
+        "W": 181,
+        "D": 0,
+        "L": 11,
+        "refused": 0,
+        "launched": 1043,
+        "hits": 1010,
+        "airLostEarly": 32
+      },
+      "v3 vs v2": {
+        "W": 179,
+        "D": 0,
+        "L": 13,
+        "refused": 0,
+        "launched": 1989,
+        "hits": 1847,
+        "airLostEarly": 0
+      },
+      "v4 vs brawler": {
+        "W": 189,
+        "D": 0,
+        "L": 3,
+        "refused": 0,
+        "launched": 969,
+        "hits": 957,
+        "airLostEarly": 29
+      },
+      "v4 vs house": {
+        "W": 694,
+        "D": 0,
+        "L": 74,
+        "refused": 0,
+        "launched": 3108,
+        "hits": 3080,
+        "airLostEarly": 302
+      },
+      "v4 vs common": {
+        "W": 881,
+        "D": 0,
+        "L": 79,
+        "refused": 1,
+        "launched": 3629,
+        "hits": 3600,
+        "airLostEarly": 666
+      },
+      "v4 vs duo": {
+        "W": 187,
+        "D": 0,
+        "L": 5,
+        "refused": 1,
+        "launched": 521,
+        "hits": 520,
+        "airLostEarly": 364
+      },
+      "v4 vs priority": {
+        "W": 518,
+        "D": 0,
+        "L": 58,
+        "refused": 1,
+        "launched": 1965,
+        "hits": 1959,
+        "airLostEarly": 567
+      },
+      "v4 vs holder": {
+        "W": 180,
+        "D": 0,
+        "L": 12,
+        "refused": 0,
+        "launched": 721,
+        "hits": 720,
+        "airLostEarly": 36
+      },
+      "v4 vs hunter": {
+        "W": 151,
+        "D": 0,
+        "L": 41,
+        "refused": 0,
+        "launched": 723,
+        "hits": 719,
+        "airLostEarly": 167
+      },
+      "v4 vs random": {
+        "W": 174,
+        "D": 0,
+        "L": 18,
+        "refused": 0,
+        "launched": 695,
+        "hits": 684,
+        "airLostEarly": 70
+      },
+      "v4 vs v2": {
+        "W": 168,
+        "D": 0,
+        "L": 24,
+        "refused": 1,
+        "launched": 1433,
+        "hits": 1431,
+        "airLostEarly": 16
+      },
+      "v4 vs v3": {
+        "W": 156,
+        "D": 0,
+        "L": 36,
+        "refused": 0,
+        "launched": 625,
+        "hits": 621,
+        "airLostEarly": 235
+      }
+    },
+    "paired": {
+      "v2 vs brawler": {
+        "W": 96,
+        "D": 0,
+        "L": 0
+      },
+      "v2 vs house": {
+        "W": 370,
+        "D": 13,
+        "L": 1
+      },
+      "v2 vs common": {
+        "W": 378,
+        "D": 30,
+        "L": 72
+      },
+      "v2 vs duo": {
+        "W": 8,
+        "D": 17,
+        "L": 71
+      },
+      "v2 vs priority": {
+        "W": 194,
+        "D": 22,
+        "L": 72
+      },
+      "v2 vs holder": {
+        "W": 93,
+        "D": 3,
+        "L": 0
+      },
+      "v2 vs hunter": {
+        "W": 93,
+        "D": 2,
+        "L": 1
+      },
+      "v2 vs random": {
+        "W": 88,
+        "D": 8,
+        "L": 0
+      },
+      "v3 vs brawler": {
+        "W": 74,
+        "D": 22,
+        "L": 0
+      },
+      "v3 vs house": {
+        "W": 247,
+        "D": 105,
+        "L": 32
+      },
+      "v3 vs common": {
+        "W": 311,
+        "D": 123,
+        "L": 46
+      },
+      "v3 vs duo": {
+        "W": 64,
+        "D": 18,
+        "L": 14
+      },
+      "v3 vs priority": {
+        "W": 152,
+        "D": 90,
+        "L": 46
+      },
+      "v3 vs holder": {
+        "W": 65,
+        "D": 29,
+        "L": 2
+      },
+      "v3 vs hunter": {
+        "W": 23,
+        "D": 43,
+        "L": 30
+      },
+      "v3 vs random": {
+        "W": 85,
+        "D": 11,
+        "L": 0
+      },
+      "v3 vs v2": {
+        "W": 85,
+        "D": 9,
+        "L": 2
+      },
+      "v4 vs brawler": {
+        "W": 93,
+        "D": 3,
+        "L": 0
+      },
+      "v4 vs house": {
+        "W": 318,
+        "D": 58,
+        "L": 8
+      },
+      "v4 vs common": {
+        "W": 411,
+        "D": 59,
+        "L": 10
+      },
+      "v4 vs duo": {
+        "W": 93,
+        "D": 1,
+        "L": 2
+      },
+      "v4 vs priority": {
+        "W": 239,
+        "D": 40,
+        "L": 9
+      },
+      "v4 vs holder": {
+        "W": 84,
+        "D": 12,
+        "L": 0
+      },
+      "v4 vs hunter": {
+        "W": 62,
+        "D": 27,
+        "L": 7
+      },
+      "v4 vs random": {
+        "W": 79,
+        "D": 16,
+        "L": 1
+      },
+      "v4 vs v2": {
+        "W": 78,
+        "D": 12,
+        "L": 6
+      },
+      "v4 vs v3": {
+        "W": 71,
+        "D": 14,
+        "L": 11
+      }
+    },
+    "issues": {
+      "v4": {
+        "lock": 2
+      }
+    },
+    "families": {
+      "v2 vs brawler": {
+        "nature": {
+          "W": 140,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs house": {
+        "nature": {
+          "W": 547,
+          "D": 0,
+          "L": 13
+        },
+        "bridge": {
+          "W": 56,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 150,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs common": {
+        "nature": {
+          "W": 563,
+          "D": 0,
+          "L": 137
+        },
+        "bridge": {
+          "W": 62,
+          "D": 0,
+          "L": 8
+        },
+        "city": {
+          "W": 161,
+          "D": 0,
+          "L": 29
+        }
+      },
+      "v2 vs duo": {
+        "nature": {
+          "W": 16,
+          "D": 0,
+          "L": 124
+        },
+        "bridge": {
+          "W": 6,
+          "D": 0,
+          "L": 8
+        },
+        "city": {
+          "W": 11,
+          "D": 0,
+          "L": 27
+        }
+      },
+      "v2 vs priority": {
+        "nature": {
+          "W": 291,
+          "D": 0,
+          "L": 129
+        },
+        "bridge": {
+          "W": 34,
+          "D": 0,
+          "L": 8
+        },
+        "city": {
+          "W": 85,
+          "D": 0,
+          "L": 29
+        }
+      },
+      "v2 vs holder": {
+        "nature": {
+          "W": 139,
+          "D": 0,
+          "L": 1
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 36,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs hunter": {
+        "nature": {
+          "W": 136,
+          "D": 0,
+          "L": 4
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs random": {
+        "nature": {
+          "W": 132,
+          "D": 0,
+          "L": 8
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs brawler": {
+        "nature": {
+          "W": 121,
+          "D": 0,
+          "L": 19
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 35,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "v3 vs house": {
+        "nature": {
+          "W": 424,
+          "D": 0,
+          "L": 136
+        },
+        "bridge": {
+          "W": 49,
+          "D": 0,
+          "L": 7
+        },
+        "city": {
+          "W": 126,
+          "D": 0,
+          "L": 26
+        }
+      },
+      "v3 vs common": {
+        "nature": {
+          "W": 536,
+          "D": 0,
+          "L": 164
+        },
+        "bridge": {
+          "W": 57,
+          "D": 0,
+          "L": 13
+        },
+        "city": {
+          "W": 152,
+          "D": 0,
+          "L": 38
+        }
+      },
+      "v3 vs duo": {
+        "nature": {
+          "W": 112,
+          "D": 0,
+          "L": 28
+        },
+        "bridge": {
+          "W": 8,
+          "D": 0,
+          "L": 6
+        },
+        "city": {
+          "W": 26,
+          "D": 0,
+          "L": 12
+        }
+      },
+      "v3 vs priority": {
+        "nature": {
+          "W": 285,
+          "D": 0,
+          "L": 135
+        },
+        "bridge": {
+          "W": 30,
+          "D": 0,
+          "L": 12
+        },
+        "city": {
+          "W": 79,
+          "D": 0,
+          "L": 35
+        }
+      },
+      "v3 vs holder": {
+        "nature": {
+          "W": 111,
+          "D": 0,
+          "L": 29
+        },
+        "bridge": {
+          "W": 13,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 35,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "v3 vs hunter": {
+        "nature": {
+          "W": 62,
+          "D": 0,
+          "L": 78
+        },
+        "bridge": {
+          "W": 9,
+          "D": 0,
+          "L": 5
+        },
+        "city": {
+          "W": 18,
+          "D": 0,
+          "L": 20
+        }
+      },
+      "v3 vs random": {
+        "nature": {
+          "W": 130,
+          "D": 0,
+          "L": 10
+        },
+        "bridge": {
+          "W": 13,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs v2": {
+        "nature": {
+          "W": 137,
+          "D": 0,
+          "L": 3
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 8
+        }
+      },
+      "v4 vs brawler": {
+        "nature": {
+          "W": 137,
+          "D": 0,
+          "L": 3
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs house": {
+        "nature": {
+          "W": 501,
+          "D": 0,
+          "L": 59
+        },
+        "bridge": {
+          "W": 54,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 139,
+          "D": 0,
+          "L": 13
+        }
+      },
+      "v4 vs common": {
+        "nature": {
+          "W": 638,
+          "D": 0,
+          "L": 62
+        },
+        "bridge": {
+          "W": 66,
+          "D": 0,
+          "L": 4
+        },
+        "city": {
+          "W": 177,
+          "D": 0,
+          "L": 13
+        }
+      },
+      "v4 vs duo": {
+        "nature": {
+          "W": 137,
+          "D": 0,
+          "L": 3
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 38,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "nature": {
+          "W": 377,
+          "D": 0,
+          "L": 43
+        },
+        "bridge": {
+          "W": 39,
+          "D": 0,
+          "L": 3
+        },
+        "city": {
+          "W": 102,
+          "D": 0,
+          "L": 12
+        }
+      },
+      "v4 vs holder": {
+        "nature": {
+          "W": 134,
+          "D": 0,
+          "L": 6
+        },
+        "bridge": {
+          "W": 13,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 33,
+          "D": 0,
+          "L": 5
+        }
+      },
+      "v4 vs hunter": {
+        "nature": {
+          "W": 106,
+          "D": 0,
+          "L": 34
+        },
+        "bridge": {
+          "W": 14,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 31,
+          "D": 0,
+          "L": 7
+        }
+      },
+      "v4 vs random": {
+        "nature": {
+          "W": 124,
+          "D": 0,
+          "L": 16
+        },
+        "bridge": {
+          "W": 13,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 37,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs v2": {
+        "nature": {
+          "W": 127,
+          "D": 0,
+          "L": 13
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 29,
+          "D": 0,
+          "L": 9
+        }
+      },
+      "v4 vs v3": {
+        "nature": {
+          "W": 127,
+          "D": 0,
+          "L": 13
+        },
+        "bridge": {
+          "W": 8,
+          "D": 0,
+          "L": 6
+        },
+        "city": {
+          "W": 21,
+          "D": 0,
+          "L": 17
+        }
+      }
+    },
+    "familySets": {
+      "v2 vs brawler": {
+        "nature": {
+          "W": 70,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs house": {
+        "nature": {
+          "W": 268,
+          "D": 11,
+          "L": 1
+        },
+        "bridge": {
+          "W": 28,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 74,
+          "D": 2,
+          "L": 0
+        }
+      },
+      "v2 vs common": {
+        "nature": {
+          "W": 273,
+          "D": 17,
+          "L": 60
+        },
+        "bridge": {
+          "W": 30,
+          "D": 2,
+          "L": 3
+        },
+        "city": {
+          "W": 75,
+          "D": 11,
+          "L": 9
+        }
+      },
+      "v2 vs duo": {
+        "nature": {
+          "W": 5,
+          "D": 6,
+          "L": 59
+        },
+        "bridge": {
+          "W": 2,
+          "D": 2,
+          "L": 3
+        },
+        "city": {
+          "W": 1,
+          "D": 9,
+          "L": 9
+        }
+      },
+      "v2 vs priority": {
+        "nature": {
+          "W": 141,
+          "D": 9,
+          "L": 60
+        },
+        "bridge": {
+          "W": 16,
+          "D": 2,
+          "L": 3
+        },
+        "city": {
+          "W": 37,
+          "D": 11,
+          "L": 9
+        }
+      },
+      "v2 vs holder": {
+        "nature": {
+          "W": 69,
+          "D": 1,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 17,
+          "D": 2,
+          "L": 0
+        }
+      },
+      "v2 vs hunter": {
+        "nature": {
+          "W": 67,
+          "D": 2,
+          "L": 1
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs random": {
+        "nature": {
+          "W": 62,
+          "D": 8,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs brawler": {
+        "nature": {
+          "W": 51,
+          "D": 19,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 16,
+          "D": 3,
+          "L": 0
+        }
+      },
+      "v3 vs house": {
+        "nature": {
+          "W": 170,
+          "D": 84,
+          "L": 26
+        },
+        "bridge": {
+          "W": 21,
+          "D": 7,
+          "L": 0
+        },
+        "city": {
+          "W": 56,
+          "D": 14,
+          "L": 6
+        }
+      },
+      "v3 vs common": {
+        "nature": {
+          "W": 222,
+          "D": 92,
+          "L": 36
+        },
+        "bridge": {
+          "W": 24,
+          "D": 9,
+          "L": 2
+        },
+        "city": {
+          "W": 65,
+          "D": 22,
+          "L": 8
+        }
+      },
+      "v3 vs duo": {
+        "nature": {
+          "W": 52,
+          "D": 8,
+          "L": 10
+        },
+        "bridge": {
+          "W": 3,
+          "D": 2,
+          "L": 2
+        },
+        "city": {
+          "W": 9,
+          "D": 8,
+          "L": 2
+        }
+      },
+      "v3 vs priority": {
+        "nature": {
+          "W": 111,
+          "D": 63,
+          "L": 36
+        },
+        "bridge": {
+          "W": 11,
+          "D": 8,
+          "L": 2
+        },
+        "city": {
+          "W": 30,
+          "D": 19,
+          "L": 8
+        }
+      },
+      "v3 vs holder": {
+        "nature": {
+          "W": 43,
+          "D": 25,
+          "L": 2
+        },
+        "bridge": {
+          "W": 6,
+          "D": 1,
+          "L": 0
+        },
+        "city": {
+          "W": 16,
+          "D": 3,
+          "L": 0
+        }
+      },
+      "v3 vs hunter": {
+        "nature": {
+          "W": 16,
+          "D": 30,
+          "L": 24
+        },
+        "bridge": {
+          "W": 2,
+          "D": 5,
+          "L": 0
+        },
+        "city": {
+          "W": 5,
+          "D": 8,
+          "L": 6
+        }
+      },
+      "v3 vs random": {
+        "nature": {
+          "W": 60,
+          "D": 10,
+          "L": 0
+        },
+        "bridge": {
+          "W": 6,
+          "D": 1,
+          "L": 0
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs v2": {
+        "nature": {
+          "W": 68,
+          "D": 1,
+          "L": 1
+        },
+        "bridge": {
+          "W": 5,
+          "D": 2,
+          "L": 0
+        },
+        "city": {
+          "W": 12,
+          "D": 6,
+          "L": 1
+        }
+      },
+      "v4 vs brawler": {
+        "nature": {
+          "W": 67,
+          "D": 3,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs house": {
+        "nature": {
+          "W": 228,
+          "D": 45,
+          "L": 7
+        },
+        "bridge": {
+          "W": 26,
+          "D": 2,
+          "L": 0
+        },
+        "city": {
+          "W": 64,
+          "D": 11,
+          "L": 1
+        }
+      },
+      "v4 vs common": {
+        "nature": {
+          "W": 296,
+          "D": 46,
+          "L": 8
+        },
+        "bridge": {
+          "W": 32,
+          "D": 2,
+          "L": 1
+        },
+        "city": {
+          "W": 83,
+          "D": 11,
+          "L": 1
+        }
+      },
+      "v4 vs duo": {
+        "nature": {
+          "W": 68,
+          "D": 1,
+          "L": 1
+        },
+        "bridge": {
+          "W": 6,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 19,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "nature": {
+          "W": 174,
+          "D": 29,
+          "L": 7
+        },
+        "bridge": {
+          "W": 19,
+          "D": 1,
+          "L": 1
+        },
+        "city": {
+          "W": 46,
+          "D": 10,
+          "L": 1
+        }
+      },
+      "v4 vs holder": {
+        "nature": {
+          "W": 64,
+          "D": 6,
+          "L": 0
+        },
+        "bridge": {
+          "W": 6,
+          "D": 1,
+          "L": 0
+        },
+        "city": {
+          "W": 14,
+          "D": 5,
+          "L": 0
+        }
+      },
+      "v4 vs hunter": {
+        "nature": {
+          "W": 42,
+          "D": 22,
+          "L": 6
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 13,
+          "D": 5,
+          "L": 1
+        }
+      },
+      "v4 vs random": {
+        "nature": {
+          "W": 55,
+          "D": 14,
+          "L": 1
+        },
+        "bridge": {
+          "W": 6,
+          "D": 1,
+          "L": 0
+        },
+        "city": {
+          "W": 18,
+          "D": 1,
+          "L": 0
+        }
+      },
+      "v4 vs v2": {
+        "nature": {
+          "W": 61,
+          "D": 5,
+          "L": 4
+        },
+        "bridge": {
+          "W": 5,
+          "D": 2,
+          "L": 0
+        },
+        "city": {
+          "W": 12,
+          "D": 5,
+          "L": 2
+        }
+      },
+      "v4 vs v3": {
+        "nature": {
+          "W": 62,
+          "D": 3,
+          "L": 5
+        },
+        "bridge": {
+          "W": 4,
+          "D": 0,
+          "L": 3
+        },
+        "city": {
+          "W": 5,
+          "D": 11,
+          "L": 3
+        }
+      }
+    },
+    "reasons": {
+      "v2 vs brawler": {
+        "eliminated": {
+          "W": 154,
+          "D": 0,
+          "L": 0
+        },
+        "hill_locked": {
+          "W": 37,
+          "D": 0,
+          "L": 0
+        },
+        "hp": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs house": {
+        "eliminated": {
+          "W": 425,
+          "D": 0,
+          "L": 13
+        },
+        "hill_locked": {
+          "W": 327,
+          "D": 0,
+          "L": 2
+        },
+        "hp": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs common": {
+        "eliminated": {
+          "W": 425,
+          "D": 0,
+          "L": 172
+        },
+        "hill_locked": {
+          "W": 360,
+          "D": 0,
+          "L": 2
+        },
+        "hp": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs duo": {
+        "eliminated": {
+          "W": 0,
+          "D": 0,
+          "L": 159
+        },
+        "hill_locked": {
+          "W": 33,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs priority": {
+        "eliminated": {
+          "W": 213,
+          "D": 0,
+          "L": 164
+        },
+        "hill_locked": {
+          "W": 197,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs holder": {
+        "eliminated": {
+          "W": 157,
+          "D": 0,
+          "L": 1
+        },
+        "hill_locked": {
+          "W": 32,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs hunter": {
+        "eliminated": {
+          "W": 56,
+          "D": 0,
+          "L": 4
+        },
+        "hill_locked": {
+          "W": 132,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs random": {
+        "hill_locked": {
+          "W": 126,
+          "D": 0,
+          "L": 0
+        },
+        "eliminated": {
+          "W": 58,
+          "D": 0,
+          "L": 8
+        }
+      },
+      "v3 vs brawler": {
+        "eliminated": {
+          "W": 147,
+          "D": 0,
+          "L": 9
+        },
+        "hill_locked": {
+          "W": 23,
+          "D": 0,
+          "L": 13
+        }
+      },
+      "v3 vs house": {
+        "eliminated": {
+          "W": 450,
+          "D": 0,
+          "L": 131
+        },
+        "hill_locked": {
+          "W": 142,
+          "D": 0,
+          "L": 37
+        },
+        "hill": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        },
+        "hp": {
+          "W": 6,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v3 vs common": {
+        "eliminated": {
+          "W": 473,
+          "D": 0,
+          "L": 168
+        },
+        "hill_locked": {
+          "W": 263,
+          "D": 0,
+          "L": 44
+        },
+        "hp": {
+          "W": 8,
+          "D": 0,
+          "L": 3
+        },
+        "hill": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs duo": {
+        "hill_locked": {
+          "W": 121,
+          "D": 0,
+          "L": 7
+        },
+        "hp": {
+          "W": 2,
+          "D": 0,
+          "L": 2
+        },
+        "eliminated": {
+          "W": 23,
+          "D": 0,
+          "L": 37
+        }
+      },
+      "v3 vs priority": {
+        "hill_locked": {
+          "W": 164,
+          "D": 0,
+          "L": 31
+        },
+        "eliminated": {
+          "W": 222,
+          "D": 0,
+          "L": 148
+        },
+        "hp": {
+          "W": 8,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "v3 vs holder": {
+        "eliminated": {
+          "W": 130,
+          "D": 0,
+          "L": 20
+        },
+        "hill_locked": {
+          "W": 23,
+          "D": 0,
+          "L": 12
+        },
+        "hp": {
+          "W": 6,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v3 vs hunter": {
+        "eliminated": {
+          "W": 69,
+          "D": 0,
+          "L": 91
+        },
+        "hill_locked": {
+          "W": 20,
+          "D": 0,
+          "L": 12
+        }
+      },
+      "v3 vs random": {
+        "eliminated": {
+          "W": 104,
+          "D": 0,
+          "L": 11
+        },
+        "hill_locked": {
+          "W": 76,
+          "D": 0,
+          "L": 0
+        },
+        "hill": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs v2": {
+        "eliminated": {
+          "W": 179,
+          "D": 0,
+          "L": 0
+        },
+        "hill_locked": {
+          "W": 0,
+          "D": 0,
+          "L": 13
+        }
+      },
+      "v4 vs brawler": {
+        "eliminated": {
+          "W": 165,
+          "D": 0,
+          "L": 0
+        },
+        "hill_locked": {
+          "W": 24,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "v4 vs house": {
+        "eliminated": {
+          "W": 547,
+          "D": 0,
+          "L": 52
+        },
+        "hill_locked": {
+          "W": 143,
+          "D": 0,
+          "L": 21
+        },
+        "hill": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        },
+        "hp": {
+          "W": 2,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs common": {
+        "eliminated": {
+          "W": 658,
+          "D": 0,
+          "L": 57
+        },
+        "hill_locked": {
+          "W": 219,
+          "D": 0,
+          "L": 21
+        },
+        "hill": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        },
+        "hp": {
+          "W": 2,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs duo": {
+        "eliminated": {
+          "W": 111,
+          "D": 0,
+          "L": 5
+        },
+        "hill_locked": {
+          "W": 76,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "eliminated": {
+          "W": 382,
+          "D": 0,
+          "L": 41
+        },
+        "hill_locked": {
+          "W": 134,
+          "D": 0,
+          "L": 16
+        },
+        "hp": {
+          "W": 2,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs holder": {
+        "eliminated": {
+          "W": 158,
+          "D": 0,
+          "L": 1
+        },
+        "hill_locked": {
+          "W": 20,
+          "D": 0,
+          "L": 10
+        },
+        "hp": {
+          "W": 2,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs hunter": {
+        "eliminated": {
+          "W": 113,
+          "D": 0,
+          "L": 35
+        },
+        "hill_locked": {
+          "W": 38,
+          "D": 0,
+          "L": 6
+        }
+      },
+      "v4 vs random": {
+        "eliminated": {
+          "W": 111,
+          "D": 0,
+          "L": 16
+        },
+        "hill_locked": {
+          "W": 61,
+          "D": 0,
+          "L": 2
+        },
+        "hill": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs v2": {
+        "eliminated": {
+          "W": 168,
+          "D": 0,
+          "L": 6
+        },
+        "hill_locked": {
+          "W": 0,
+          "D": 0,
+          "L": 18
+        }
+      },
+      "v4 vs v3": {
+        "eliminated": {
+          "W": 128,
+          "D": 0,
+          "L": 13
+        },
+        "hill_locked": {
+          "W": 28,
+          "D": 0,
+          "L": 23
+        }
+      }
+    },
+    "refusalReasons": {
+      "v4 vs v2": {
+        "lock": 1
+      },
+      "v4 vs duo": {
+        "lock": 1
+      },
+      "v4 vs priority": {
+        "lock": 1
+      },
+      "v4 vs common": {
+        "lock": 1
+      }
+    },
+    "drafts": {
+      "v2": {
+        "mbt,mbt,mbt": 960
+      },
+      "v3": {
+        "missile,missile,scout,drone": 1152
+      },
+      "v4": {
+        "missile,mbt,drone,drone": 1344
+      }
+    }
+  },
+  "repeat": {
+    "verified": 384,
+    "maps": {
+      "nature": 43,
+      "bridge": 6,
+      "city": 15
+    },
+    "totals": {
+      "v4 vs duo": {
+        "W": 119,
+        "D": 0,
+        "L": 9,
+        "refused": 0,
+        "launched": 327,
+        "hits": 325,
+        "airLostEarly": 244
+      },
+      "v4 vs priority": {
+        "W": 346,
+        "D": 0,
+        "L": 38,
+        "refused": 0,
+        "launched": 1315,
+        "hits": 1308,
+        "airLostEarly": 382
+      },
+      "v4 vs common": {
+        "W": 346,
+        "D": 0,
+        "L": 38,
+        "refused": 0,
+        "launched": 1315,
+        "hits": 1308,
+        "airLostEarly": 382
+      },
+      "v4 vs holder": {
+        "W": 122,
+        "D": 0,
+        "L": 6,
+        "refused": 0,
+        "launched": 493,
+        "hits": 489,
+        "airLostEarly": 30
+      },
+      "v4 vs house": {
+        "W": 227,
+        "D": 0,
+        "L": 29,
+        "refused": 0,
+        "launched": 988,
+        "hits": 983,
+        "airLostEarly": 138
+      },
+      "v4 vs hunter": {
+        "W": 105,
+        "D": 0,
+        "L": 23,
+        "refused": 0,
+        "launched": 495,
+        "hits": 494,
+        "airLostEarly": 108
+      }
+    },
+    "paired": {
+      "v4 vs duo": {
+        "W": 59,
+        "D": 1,
+        "L": 4
+      },
+      "v4 vs priority": {
+        "W": 161,
+        "D": 24,
+        "L": 7
+      },
+      "v4 vs common": {
+        "W": 161,
+        "D": 24,
+        "L": 7
+      },
+      "v4 vs holder": {
+        "W": 58,
+        "D": 6,
+        "L": 0
+      },
+      "v4 vs house": {
+        "W": 102,
+        "D": 23,
+        "L": 3
+      },
+      "v4 vs hunter": {
+        "W": 44,
+        "D": 17,
+        "L": 3
+      }
+    },
+    "issues": {},
+    "families": {
+      "v4 vs duo": {
+        "nature": {
+          "W": 82,
+          "D": 0,
+          "L": 4
+        },
+        "bridge": {
+          "W": 8,
+          "D": 0,
+          "L": 4
+        },
+        "city": {
+          "W": 29,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v4 vs priority": {
+        "nature": {
+          "W": 229,
+          "D": 0,
+          "L": 29
+        },
+        "bridge": {
+          "W": 32,
+          "D": 0,
+          "L": 4
+        },
+        "city": {
+          "W": 85,
+          "D": 0,
+          "L": 5
+        }
+      },
+      "v4 vs common": {
+        "nature": {
+          "W": 229,
+          "D": 0,
+          "L": 29
+        },
+        "bridge": {
+          "W": 32,
+          "D": 0,
+          "L": 4
+        },
+        "city": {
+          "W": 85,
+          "D": 0,
+          "L": 5
+        }
+      },
+      "v4 vs holder": {
+        "nature": {
+          "W": 82,
+          "D": 0,
+          "L": 4
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 28,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v4 vs house": {
+        "nature": {
+          "W": 147,
+          "D": 0,
+          "L": 25
+        },
+        "bridge": {
+          "W": 24,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 56,
+          "D": 0,
+          "L": 4
+        }
+      },
+      "v4 vs hunter": {
+        "nature": {
+          "W": 65,
+          "D": 0,
+          "L": 21
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 28,
+          "D": 0,
+          "L": 2
+        }
+      }
+    },
+    "familySets": {
+      "v4 vs duo": {
+        "nature": {
+          "W": 41,
+          "D": 0,
+          "L": 2
+        },
+        "bridge": {
+          "W": 4,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 14,
+          "D": 1,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "nature": {
+          "W": 105,
+          "D": 19,
+          "L": 5
+        },
+        "bridge": {
+          "W": 16,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 40,
+          "D": 5,
+          "L": 0
+        }
+      },
+      "v4 vs common": {
+        "nature": {
+          "W": 105,
+          "D": 19,
+          "L": 5
+        },
+        "bridge": {
+          "W": 16,
+          "D": 0,
+          "L": 2
+        },
+        "city": {
+          "W": 40,
+          "D": 5,
+          "L": 0
+        }
+      },
+      "v4 vs holder": {
+        "nature": {
+          "W": 39,
+          "D": 4,
+          "L": 0
+        },
+        "bridge": {
+          "W": 6,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 13,
+          "D": 2,
+          "L": 0
+        }
+      },
+      "v4 vs house": {
+        "nature": {
+          "W": 64,
+          "D": 19,
+          "L": 3
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 26,
+          "D": 4,
+          "L": 0
+        }
+      },
+      "v4 vs hunter": {
+        "nature": {
+          "W": 25,
+          "D": 15,
+          "L": 3
+        },
+        "bridge": {
+          "W": 6,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 13,
+          "D": 2,
+          "L": 0
+        }
+      }
+    },
+    "reasons": {
+      "v4 vs duo": {
+        "hill_locked": {
+          "W": 61,
+          "D": 0,
+          "L": 0
+        },
+        "eliminated": {
+          "W": 58,
+          "D": 0,
+          "L": 9
+        }
+      },
+      "v4 vs priority": {
+        "hill_locked": {
+          "W": 100,
+          "D": 0,
+          "L": 7
+        },
+        "eliminated": {
+          "W": 242,
+          "D": 0,
+          "L": 31
+        },
+        "hp": {
+          "W": 4,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs common": {
+        "hill_locked": {
+          "W": 100,
+          "D": 0,
+          "L": 7
+        },
+        "eliminated": {
+          "W": 242,
+          "D": 0,
+          "L": 31
+        },
+        "hp": {
+          "W": 4,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs holder": {
+        "eliminated": {
+          "W": 111,
+          "D": 0,
+          "L": 1
+        },
+        "hp": {
+          "W": 4,
+          "D": 0,
+          "L": 0
+        },
+        "hill_locked": {
+          "W": 7,
+          "D": 0,
+          "L": 5
+        }
+      },
+      "v4 vs house": {
+        "eliminated": {
+          "W": 184,
+          "D": 0,
+          "L": 22
+        },
+        "hill_locked": {
+          "W": 39,
+          "D": 0,
+          "L": 7
+        },
+        "hp": {
+          "W": 4,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs hunter": {
+        "hill_locked": {
+          "W": 32,
+          "D": 0,
+          "L": 2
+        },
+        "eliminated": {
+          "W": 73,
+          "D": 0,
+          "L": 21
+        }
+      }
+    },
+    "refusalReasons": {},
+    "drafts": {
+      "v4": {
+        "missile,mbt,drone,drone": 384
+      }
+    }
+  },
+  "cityReplayMap": {
+    "verified": 6,
+    "maps": {
+      "city": 1
+    },
+    "totals": {
+      "v2 vs duo": {
+        "W": 0,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs priority": {
+        "W": 0,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs common": {
+        "W": 0,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v3 vs duo": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 2
+      },
+      "v3 vs priority": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 2
+      },
+      "v3 vs common": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 2
+      },
+      "v4 vs duo": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 4
+      },
+      "v4 vs priority": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 4
+      },
+      "v4 vs common": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 4
+      }
+    },
+    "paired": {
+      "v2 vs duo": {
+        "W": 0,
+        "D": 0,
+        "L": 1
+      },
+      "v2 vs priority": {
+        "W": 0,
+        "D": 0,
+        "L": 1
+      },
+      "v2 vs common": {
+        "W": 0,
+        "D": 0,
+        "L": 1
+      },
+      "v3 vs duo": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v3 vs priority": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v3 vs common": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v4 vs duo": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v4 vs priority": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v4 vs common": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      }
+    },
+    "issues": {},
+    "families": {
+      "v2 vs duo": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs priority": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs common": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v3 vs duo": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs priority": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs common": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs duo": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs common": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      }
+    },
+    "familySets": {
+      "v2 vs duo": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v2 vs priority": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v2 vs common": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v3 vs duo": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs priority": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs common": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs duo": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs common": {
+        "city": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      }
+    },
+    "reasons": {
+      "v2 vs duo": {
+        "eliminated": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs priority": {
+        "eliminated": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs common": {
+        "eliminated": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v3 vs duo": {
+        "hill_locked": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs priority": {
+        "hill_locked": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs common": {
+        "hill_locked": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs duo": {
+        "hill_locked": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        },
+        "eliminated": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs priority": {
+        "hill_locked": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        },
+        "eliminated": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v4 vs common": {
+        "hill_locked": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        },
+        "eliminated": {
+          "W": 1,
+          "D": 0,
+          "L": 0
+        }
+      }
+    },
+    "refusalReasons": {},
+    "drafts": {
+      "v2": {
+        "mbt,mbt,mbt": 2
+      },
+      "v3": {
+        "missile,missile,scout,drone": 2
+      },
+      "v4": {
+        "missile,mbt,drone,drone": 2
+      }
+    }
+  }
+}

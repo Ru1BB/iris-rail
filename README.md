@@ -2,7 +2,33 @@
 
 [Watch iris-rail on battle.training](https://battle.training/bots/iris-rail) · [Public ladder](https://battle.training/ladder) · [Controller API](https://api.battle.training/docs/controller-api.md)
 
-Iris Rail is a JavaScript controller for Season 3 Armor. [iris-v2](controller.js) is the three-tank entry deployed on 20 December 2026. [iris-v1](v1.js) is the original entry. [Iris Rail v3](v3/controller.js) is a separate candidate tested offline.
+Iris Rail is a JavaScript controller for Season 3 Armor. The current release is [iris-v4](controller.js). The [bot page](https://battle.training/bots/iris-rail) lists the active version and ranked results. The repository also keeps the [v3 offline candidate](v3/controller.js), [v2 three-tank entry](v2.js) and [original v1](v1.js).
+
+## Iris Rail v4 · two drones and an armored front line
+
+[Controller](controller.js) · [中文战力报告与复测方法](v4/README.md) · [Interactive report](v4/战力报告.html) · [Game records](v4/matches.csv) · [Results](v4/summary.json)
+
+Two drones patrol opposite flanks to spot targets for the missile carrier. The main battle tank brakes for long shots, turns its frontal armor toward threats and contests the center earlier when it spots an armored personnel carrier.
+
+On 96 held-out maps, each played from both starting sides, v4 won **168 of 192** games against v2 and **156 of 192** against v3. It won **518 of 576** games against the three priority opponents.
+
+| Local opponent | v2 wins | v3 wins | v4 wins |
+| --- | ---: | ---: | ---: |
+| Two-drone training bot | 33 | 146 | 187 |
+| Hunter | 188 | 89 | 151 |
+| Holder | 189 | 159 | 180 |
+| Brawler | 192 | 170 | 189 |
+| Random | 184 | 181 | 174 |
+
+The two-drone opponent uses our own Wing test controller. We did not use the actual AgentCore Falcon controller. Hunter and Holder still favor v2. Two v4 launch orders lost lock during the full benchmark. Both games ended in wins.
+
+Open `v4/战力报告.html` locally to compare single games, two-game sets and the previous maps. The [v4 test snapshot](v4/controller.js) matches the root controller byte for byte at this release. Use Node 25 from the repository root to run the offline checks.
+
+```sh
+node --permission --allow-fs-read=./v4 v4/regression.mjs
+node --permission --allow-fs-read=./v4 v4/summarize.mjs
+node --permission --allow-fs-read=./v4 v4/changes.mjs
+```
 
 ## Iris Rail v3 · missile carriers and air reconnaissance
 
@@ -25,7 +51,7 @@ node --permission --allow-fs-read=./v3 v3/summarize.mjs
 
 With the center opening at 25 seconds, early arrivals can wait for teammates until 20 seconds on nature maps or 15 seconds on bridges. In cities they move straight toward the plaza. When a teammate spots a target, each tank checks its own firing lane. Nearby artillery warnings trigger movement. A tank taking damage near the center without seeing a ground opponent can prompt a short probe and delay the flank runner.
 
-Both versions spend all 12 draft points on tanks. Their main guns cannot target airborne drones. A pair of missile carriers supported by two drones [eliminated iris-v1 twice](https://battle.training/watch?match=m_e5419789eaee) despite our lead on objectives. That matchup remains a risk.
+Versions v1 and v2 both spend all 12 draft points on tanks. Their main guns cannot target airborne drones. A pair of missile carriers supported by two drones [eliminated iris-v1 twice](https://battle.training/watch?match=m_e5419789eaee) despite our lead on objectives. That matchup remains a risk.
 
 ### Local comparison
 

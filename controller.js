@@ -1,270 +1,247 @@
-// Iris Rail v2 candidate. Built with OpenAI Codex, for battle.training Armor s3.0.1.
-// All navigation distances are in tiles; orders use Q16.16.
+// Iris Rail v4 / Armor S3.0.1, developed with OpenAI Codex.
+// No network, opponent metadata or replay access. Reset all match state in hello.
 globalThis.controller = (() => {
-  const F = 65536, TURN = 4096, RAD = 2 * Math.PI / TURN;
-  const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
-  const bearing = (x, y) => Math.round(Math.atan2(y, x) / RAD);
-  const turn = (a, b) => ((b - a + 2048) & 4095) - 2048;
-  const range = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / F;
-  let W, H, open, spec, central, wing, flow, lanes, mid, friendly, lastContact;
-  let forward, probeUntil, map, forestLimit, regroupUntil;
-  const index = (x, y) => (x | 0) + W * (y | 0);
-
-  // One flood per destination, shared by the squad. Mark tiles by their
-  // shortest four-way distance so an alley need not point toward the goal.
-  function distanceField(point) {
-    const q = new Int32Array(W * H);
-    const d = new Uint16Array(W * H);
-    d.fill(65535);
-    let tail = 0;
-    const x = point.x / F, y = point.y / F;
-    for (let j = Math.floor(y) - 1; j <= Math.floor(y) + 1; j++) {
-      for (let i = Math.floor(x) - 1; i <= Math.floor(x) + 1; i++) {
-        const k = index(i, j);
-        if (open[k]) { q[tail++] = k; d[k] = 0; }
-      }
+  // The main tank contests objectives while the launcher uses shared sight.
+  const lineup = ["missile","mbt","drone","drone"];
+  const F=65536, rad=Math.PI/2048;
+  const bearing=(x,y)=>Math.round(Math.atan2(y,x)/rad)&4095;
+  const diff=(a,b)=>((b-a+2048)&4095)-2048;
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)/F;
+  const unit=x=>Math.max(-1,Math.min(1,x));
+  const move=(angle,u,speed,spec)=>({
+    steer:Math.round(F*unit(diff(u.heading,angle)/spec.turnRate)),
+    throttle:Math.round(F*speed)
+  });
+  let formationUntil,terrainMap,rules,home,mid,px,py,hx,hy,W,H,open,fields,plans;
+  function field(p){
+    // Reverse search. No diagonal shortcuts through building corners.
+    const d=new Uint16Array(W*H); d.fill(65535);
+    const q=new Uint16Array(W*H);
+    let end=0;
+    for(let j=-1;j<=1;++j)for(let i=-1;i<=1;++i){
+      const k=(j+(p.y>>16))*W+i+(p.x>>16);
+      if(open[k]){d[k]=0;q[end++]=k}
     }
-    for (let head = 0; head < tail; ++head) {
-      const k = q[head], cost = d[k] + 1;
-      for (let i = 0; i < 4; i++) {
-        const n = k + (i === 0 ? -1 : i === 1 ? 1 : i === 2 ? W : -W);
-        if (open[n] && d[n] === 65535) { d[n] = cost; q[tail++] = n; }
+    for(let head=0;head<end;++head){
+      const k=q[head];
+      for(const v of [k-W,k+1,k+W,k-1]){
+        if(open[v]&&d[v]===65535){q[end++]=v;d[v]=d[k]+1}
       }
     }
     return d;
   }
-
-  function hello(h) {
-    W = h.map.width; H = h.map.height; spec = h.rules.units.mbt;
-    friendly = h.rules.friendlyFire;
-    open = new Uint8Array(W * H);
-    for (let i = W; i < W * (H - 1); ++i) {
-      if (i % W && i % W !== W - 1 && h.rules.terrainSpeed[h.map.terrain[i]] > 0) open[i] = 1;
+  function hello(h){
+    formationUntil=0;terrainMap=h.map;rules=h.rules;W=h.map.width;H=h.map.height;
+    home={x:(h.map.spawns[h.side][0]+.5)*F,y:(h.map.spawns[h.side][1]+.5)*F};
+    const points=h.objectives;
+    mid=points.reduce((p,q)=>q.weight>p.weight?q:p);
+    hx=(mid.x-home.x)/F/dist(mid,home);hy=(mid.y-home.y)/F/dist(mid,home);
+    px=-hy;py=hx;
+    open=new Uint8Array(W*H);
+    for(let i=W;i<open.length-W;i++){
+      if(i%W&&i%W!==W-1&&rules.terrainSpeed[h.map.terrain[i]]>0)open[i]=1;
     }
-    mid = h.objectives;
-    central = 0;
-    for (let i = 1; i < mid.length; i++) if (mid[i].weight > mid[central].weight) central = i;
-    const home = h.map.spawns[h.side], goal = mid[central];
-    const hx = home[0] - goal.x / F, hy = home[1] - goal.y / F;
-    wing = -1;
-    let best = Infinity;
-    for (let i = 0; i < mid.length; ++i) {
-      if (i === central) continue;
-      const dist = Math.hypot(mid[i].x / F - home[0], mid[i].y / F - home[1]);
-      if (dist < best) { wing = i; best = dist; }
+    fields=new Map([mid,home].map(p=>[p,field(p)]));plans={};
+    for(const u of h.units){
+      plans[u.id]={keep:0,escortUntil:0,ranged:false,wait:0,reverse:0,attempts:0,driving:false};
     }
-    const len = Math.hypot(hx, hy) || 1;
-    forward = bearing(-hx, -hy) & 4095;
-    map = h.map;
-    forestLimit = h.rules.forestStopsShellsAfter;
-    // City blocks break sight lines. Move directly into the plaza there.
-    // Elsewhere group up before the center can score, but get to a narrow
-    // bridge sooner so that we don't concede both access lanes.
-    const opens = h.rules.objectives.centreOpensAt;
-    regroupUntil = map.family === "city" ? 0 : opens - (map.family === "bridge" ? 10 : 5)*h.rules.tickHz;
-    probeUntil = -1;
-    const sorted = h.units.slice().sort((a,b) => (a.y - b.y)*hx - (a.x - b.x)*hy);
-    lanes = {};
-    for (let i = 0; i < sorted.length; ++i) {
-      const lateral = (i - 1) * 2.5;
-      const depth = map.family === "city" ? (i === 1 ? -1 : 1) : 3;
-      lanes[sorted[i].id] = {
-        dx: (hx * depth - hy * lateral) / len,
-        dy: (hy * depth + hx * lateral) / len,
-        side: i === 0 ? -1 : 1,
-        stuck: 0, reverse: 0, roam: -1, hp: spec.hp, track: -1
-      };
-    }
-    flow = [];
-    for (let i = 0; i < mid.length; i++) flow.push(distanceField(mid[i]));
-    lastContact = -1e4;
   }
-
-  function clear(x, y, dx, dy) {
-    const steps = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) * 4);
-    for (let i = 1; i <= steps; i++) if (!open[index(x + dx*i/steps, y + dy*i/steps)]) return false;
+  function clear(x,y,dx,dy){
+    let i=x|0,j=y|0;
+    const steps=Math.ceil(4*Math.max(Math.abs(dx),Math.abs(dy)));
+    for(let n=1;n<=steps;n++){
+      const a=(x+n*dx/steps)|0,b=(y+n*dy/steps)|0;
+      if(!open[b*W+a] || (a!==i&&b!==j&&!open[b*W+i]&&!open[j*W+a]))return false;
+      i=a;j=b;
+    }
     return true;
   }
-
-  function waypoint(u, dest, lane) {
-    const x = u.x / F, y = u.y / F, p = mid[dest];
-    let tx = p.x / F, ty = p.y / F;
-    if (dest === central && open[index(tx + lane.dx, ty + lane.dy)]) {
-      tx += lane.dx;
-      ty += lane.dy;
-    }
-    if (Math.hypot(tx - x, ty - y) < 12 && clear(x, y, tx-x, ty-y)) return [tx-x, ty-y];
-    const dist = flow[dest];
-    let k = index(x, y), bx = 0, by = 0;
-    for (let step = 0; step < 9; ++step) {
-      const cx = (k % W) + 0.5, cy = (k / W | 0) + 0.5;
-      const vx = tx - cx, vy = ty - cy;
-      const dx = vx < 0 ? -1 : 1, dy = vy < 0 ? -W : W;
-      const a = Math.abs(vx) > Math.abs(vy) ? dx : dy, b = a === dx ? dy : dx;
-      if (dist[k+a] < dist[k]) k += a;
-      else if (dist[k+b] < dist[k]) k += b;
-      else if (dist[k-a] < dist[k]) k -= a;
-      else if (dist[k-b] < dist[k]) k -= b;
+  function road(u,p){
+    const x=u.x/F,y=u.y/F,tx=p.x/F,ty=p.y/F;
+    if(dist(u,p)<10&&clear(x,y,tx-x,ty-y))return bearing(tx-x,ty-y);
+    const f=fields.get(p);
+    let k=(x|0)+(y|0)*W,a=tx-x,b=ty-y;
+    for(let i=0;i<7;i++){
+      const dx=tx-(k%W+.5),dy=ty-((k/W|0)+.5);
+      const vx=dx>0?1:-1,vy=dy>0?W:-W;
+      const row=Math.abs(dx)>Math.abs(dy);
+      const first=row?vx:vy,second=row?vy:vx;
+      if(f[k+first]<f[k])k+=first;
+      else if(f[k+second]<f[k])k+=second;
+      else if(f[k-second]<f[k])k-=second;
+      else if(f[k-first]<f[k])k-=first;
       else break;
-      const ax = k % W + 0.5 - x, ay = (k / W | 0) + 0.5 - y;
-      if (step > 0 && !clear(x, y, ax, ay)) break;
-      bx = ax; by = ay;
+      const ax=k%W+.5-x,ay=(k/W|0)+.5-y;
+      if(i&&!clear(x,y,ax,ay))break;
+      a=ax;b=ay;
     }
-    return [bx, by];
+    return bearing(a,b);
   }
-
-  function friendlyInLine(u, dx, dy, team) {
-    if (!friendly) return false;
-    const sq = dx*dx + dy*dy;
-    for (const a of team) {
-      if (a.id === u.id) continue;
-      const x = (a.x - u.x) / F, y = (a.y - u.y) / F;
-      const dot = dx*x + dy*y;
-      if (dot > 0 && dot < sq && (dy*x - dx*y)**2 < sq*0.60) return true;
-    }
-    return false;
-  }
-
-  // A shared contact may still be behind cover for this particular unit.
-  // Sample the map only for indirect sightings, before committing ammo.
-  function channel(u, dx, dy) {
-    const x = u.x/F, y = u.y/F;
-    const n = Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*2);
-    const z0 = map.heights[index(x,y)] + spec.eyeHeight;
-    const end = index(x+dx,y+dy);
-    const dz = (map.ground || map.heights)[end] + 3 - z0;
-    let forest = 0, prev = -1;
-    for (let i=1; i<n; i++) {
-      const k = index(x+dx*i/n, y+dy*i/n);
-      if (map.terrain[k] === 6 || map.heights[k] > z0 + dz*i/n) return false;
-      if (forestLimit && k !== prev && map.terrain[k] === 1 && ++forest >= forestLimit) return false;
-      prev = k;
-    }
-    return true;
-  }
-
-  function target(u, enemies, team) {
-    let best = null, high = -Infinity;
-    for (const e of enemies) {
-      if (e.kind === "drone" && !spec.gun.antiAir) continue;
-      const d = range(u, e);
-      // A shell takes its first step on the tick it leaves the muzzle.
-      const time = Math.max(1, Math.ceil((d*F - spec.radius)/spec.gun.shellSpeed));
-      const ax = Math.round(e.x + Math.cos(e.heading*RAD) * time * e.speed);
-      const ay = Math.round(e.y + Math.sin(e.heading*RAD) * time * e.speed);
-      const dx = (ax-u.x)/F, dy = (ay-u.y)/F;
-      const friendlyBlock = friendlyInLine(u, dx, dy, team);
-      const direct = e.seenBy.includes(u.id);
-      const visual = direct || (d <= 30 && channel(u,dx,dy));
-      const danger = e.kind === "mbt" || e.kind === "missile";
-      const value = (visual ? 35 : 0) + (danger ? 12 : 0) - d*0.35
-        - e.hpFrac/F*32 + (range(e, mid[central]) < 7 ? 5 : 0)
-        - (friendlyBlock ? 60 : 0) - (d*F > spec.gun.maxRange ? 80 : 0);
-      if (value > high) {
-        high = value;
-        best = { ax, ay, angle: bearing(dx,dy), d, visual, friendlyBlock, e };
+  function drive(o,u,p,team,stop){
+    const s=rules.units[u.kind],plan=plans[u.id];
+    let angle=road(u,p),speed=1;
+    const brake=Math.max(0,u.speed)**2/(2*s.accel*F);
+    if(dist(u,p)<(p===home?1.65:2.6)+brake || stop) speed=0;
+    if(speed){
+      for(const a of team){
+        if(a.id===u.id||a.kind==="drone"||dist(u,a)>2)continue;
+        const da=diff(angle,bearing(a.x-u.x,a.y-u.y));
+        if(Math.abs(da)<440)angle+=(da<20?1:-1)*(540-Math.abs(da));
       }
     }
-    return best;
+    if(plan.driving&&u.blocked&&speed&&(u.stunnedUntil||0)<=o.tick)plan.wait++;
+    else plan.wait=0;
+    if(plan.wait>13){plan.reverse=16;plan.attempts++;plan.wait=0}
+    if(plan.reverse){
+      plan.reverse--;speed=-.85;
+      angle=u.heading+(plan.attempts%2===0?1:-1)*s.turnRate;
+    }else{
+      const turn=Math.abs(diff(u.heading,angle));
+      if(turn>480)speed=0;
+      else if(turn>180)speed*=.58;
+    }
+    plan.driving=speed>0;
+    return move(angle,u,speed,s);
+  }
+  // A recent anti-air sighting plus a long-range threat calls for a rear orbit.
+  // Keep the ordinary forward sweep against unsupported ground squads.
+  function air(o,u){
+    const plan=plans[u.id];
+    for(const e of o.contacts){
+      if(e.kind==="scout"||e.kind==="apc")plan.escortUntil=o.tick+220;
+      if(e.kind==="drone"||e.kind==="missile")plan.ranged=true;
+    }
+    const escort=plan.ranged&&o.tick<plan.escortUntil;
+    // The two drones sweep opposite flanks, using their own IDs to split.
+    const side=(u.id%2?9:-9)*Math.cos(o.tick*.017),depth=escort?-16:(o.tick>=formationUntil?0:5);
+    const stolen=o.objectives.find(p=>p.owner===1-o.side&&p.weight<=2);
+    const anchor=stolen&&o.tick%930>510?stolen:mid;
+    let dx=anchor.x/F+side*px+depth*hx-u.x/F;
+    let dy=anchor.y/F+side*py+depth*hy-u.y/F;
+    const danger=o.contacts.filter(e=>e.kind==="scout"||e.kind==="apc"||(escort&&e.kind==="missile")).sort((a,b)=>dist(a,u)-dist(b,u))[0];
+    if(danger&&dist(u,danger)<(escort?22:20)){
+      dx=(u.x-danger.x)/F;dy=(u.y-danger.y)/F;
+    }
+    const a=bearing(dx,dy),v=Math.hypot(dx,dy)<2?0:Math.abs(diff(u.heading,a))>480?0:1;
+    return {id:u.id,...move(a,u,v,rules.units.drone)};
   }
 
-  function command(o, u, dest, team) {
-    const lane = lanes[u.id], p = mid[dest], shot = target(u, o.contacts, team);
-    const order = {id:u.id};
-    if (shot) {
-      order.aimAt = [shot.ax, shot.ay];
-      lane.track = o.tick + 85;
-      lane.angle = shot.angle & 4095;
-    } else {
-      const dx = mid[central].x - u.x, dy = mid[central].y - u.y;
-      order.turret = o.tick < lane.track ? lane.angle : Math.hypot(dx,dy) > 9*F ? bearing(dx,dy) & 4095 : forward;
-    }
-    if (!o.canMove) return order;
-
-    const [x,y] = waypoint(u, dest, lane);
-    const near = range(u, p) * F <= p.radius - F * 0.3;
-    let face = bearing(x, y), drive = 1;
-    if (near && (Math.hypot(x,y) <= 1.15 || dest !== central || u.blocked)) {
-      drive = 0;
-      face = shot ? shot.angle : u.heading;
-    } else {
-      for (const a of team) {
-        if (a.id === u.id || range(u,a) > 2.35) continue;
-        const diff = turn(face, bearing(a.x-u.x, a.y-u.y));
-        if (Math.abs(diff) < 400) face += (diff < 0 ? 1 : -1) * (570 - Math.abs(diff));
+  // On side 1, lock is checked after side 0 moves but before our orders move us.
+  // Predict one frame only for moving contacts on launch frames.
+  function lockWindow(o,e,team){
+    if(!o.side||!e.speed)return true;
+    const x=e.x+Math.cos(e.heading*rad)*e.speed,y=e.y+Math.sin(e.heading*rad)*e.speed;
+    if(x<0||y<0||x>=W*F||y>=H*F)return true;
+    function reach(a,x,y){
+      const end=(x>>16)+(y>>16)*W,dx=x-a.x,dy=y-a.y;
+      let i=a.x>>16,j=a.y>>16,k=i+W*j;
+      let range=rules.units[a.kind].sensorRange;
+      const z0=terrainMap.heights[k]+rules.units[a.kind].eyeHeight;
+      const z1=terrainMap.heights[end]+(rules.units[e.kind].eyeHeight>>1);
+      const ix=dx<0?-1:1,iy=dy<0?-1:1;
+      let mist=terrainMap.fog[k]===1;
+      let tx=dx?((i+(ix>0))*F-a.x)/dx:Infinity,ty=dy?((j+(iy>0))*F-a.y)/dy:Infinity;
+      const sx=F/Math.abs(dx),sy=F/Math.abs(dy);
+      for(let n=0;k!==end&&n<W+H;n++){
+        const entry=Math.min(tx,ty);
+        if(tx===entry){i+=ix;tx+=sx}
+        if(ty===entry){j+=iy;ty+=sy}
+        k=i+W*j;
+        const tile=terrainMap.terrain[k];
+        if(tile===1)range*=rules.forestSensorFactor/F;
+        if(terrainMap.fog[k]===1)mist=true;
+        const q=z1<z0?Math.min(tx,ty,1):entry;
+        if(k!==end&&(tile===6||terrainMap.heights[k]>z0+(z1-z0)*q))return 0;
       }
+      return mist?range*rules.fogSensorFactor/F:range;
     }
-    if (shot && shot.d < 30 && !shot.friendlyBlock && shot.visual) {
-      if (near || shot.d < 18) { face = shot.angle; drive = 0; }
-      if (u.reload < 12 && u.ammo !== 0) drive = 0;
-    }
-    // A visible threat or a warning overrides the opening regroup.
-    if (!shot && o.tick < regroupUntil && range(u,p) < 13) {
-      drive = 0;
-      face = forward;
-    }
-    // Break a static hold when taking unseen damage. A new sighting
-    // immediately gives priority back to the normal combat controller.
-    if (o.tick < probeUntil && !shot && range(u,p) < 11) {
-      // Cross a nearby tile boundary instead of retracing the approach.
-      face = forward + TURN / 128;
-      drive = 1;
-    }
-    // Keep moving between warnings so the next impact is less likely to
-    // land on a stationary cluster. Don't pivot into the impact circle.
-    if (o.incoming.some(s => range(s,u) < 6)) lane.roam = o.tick + 220;
-    if (o.tick < lane.roam && range(u,p) < 10) {
-      const a = Math.atan2(u.y-p.y,u.x-p.x) + 1.48;
-      face = bearing(p.x/F + 5*Math.cos(a) - u.x/F, p.y/F + 5*Math.sin(a) - u.y/F);
-      drive = 1;
-      if (o.incoming.some(s => range(s,u) < 3.4)) face = u.heading;
-    }
-    lane.stuck = (u.blocked && drive) ? lane.stuck+1 : 0;
-    if (lane.stuck >= 18) { lane.reverse = 19; lane.side *= -1; lane.stuck = 0; }
-    let delta = turn(u.heading, face);
-    if (lane.reverse > 0) {
-      lane.reverse--;
-      drive = -1; delta = lane.side * 24;
-    } else if (Math.abs(delta) > 510) drive = 0;
-    else if (Math.abs(delta) > 225) drive *= 0.56;
-    order.steer = Math.round(F * clamp(delta / spec.turnRate, -1, 1));
-    order.throttle = Math.round(F * drive);
-    if (shot && u.reload <= 1 && u.ammo !== 0 && !shot.friendlyBlock
-      && shot.d*F <= spec.gun.maxRange && Math.abs(turn(u.turret,shot.angle)) < spec.turretRate - 2
-      && (shot.visual || shot.d < 10)
-      && (shot.d < 8 || Math.abs(u.speed) * shot.d < spec.maxSpeed * 8)) {
-      order.steer = 0;
-      order.fire = true;
-    }
-    return order;
+    return team.some(a=>{
+      if(!e.seenBy.includes(a.id))return false;
+      const dx=x-a.x,dy=y-a.y,dd=dx*dx+dy*dy;
+      for(const cloud of o.smokes){
+        if(cloud.until<=o.tick)continue;
+        const cx=cloud.x-a.x,cy=cloud.y-a.y,t=Math.min(1,Math.max(0,(cx*dx+cy*dy)/(dd||1)));
+        if((cx-t*dx)**2+(cy-t*dy)**2<=cloud.radius**2)return false;
+      }
+      const next=reach(a,x,y),mr=rules.muzzleReveal;
+      if(dd<=next**2)return true;
+      // Infer muzzle reveal only from the *current* sightline, not the next one.
+      return !!mr&&dd<=(next*mr.rangeMult/F)**2&&Math.hypot(e.x-a.x,e.y-a.y)>reach(a,e.x,e.y)+2;
+    });
   }
 
-  function tick(o) {
-    const team = o.units.filter(u => u.alive);
-    const center = o.objectives[central];
-    for (const u of team) {
-      const lane = lanes[u.id];
-      if (u.hp < lane.hp && !o.contacts.some(e => e.kind !== "drone" && e.seenBy.includes(u.id))
-          && o.tick >= lane.roam && range(u,center) < 12) {
-        lastContact = o.tick;
-        probeUntil = o.tick + 100;
-      }
-      lane.hp = u.hp;
+  function command(o,u,team){
+    if(!o.canMove)return {id:u.id};
+    if(u.kind==="drone")return air(o,u);
+    const s=rules.units[u.kind],g=s.gun,rocket=u.kind==="missile";
+    const fast=o.tick>=formationUntil;
+    // Keep stand-off range against a confirmed ground threat. Push for
+    // the center sooner if the only contacts are aircraft and launchers.
+    const mem=plans[u.id];
+    if(o.contacts.some(e=>e.kind==='apc'))mem.armorCar=true;
+    const wait=!fast&&!mem.armorCar;
+    const pick={id:u.id};
+    let best,high=-Infinity;
+    for(const e of o.contacts){
+      const flying=e.kind==="drone";
+      if(flying&&!rocket)continue;
+      const d=dist(e,u),within=(d*F>=g.minRange&&d*F<=g.maxRange);
+      // The tank favors its own line of sight. The launcher prefers to
+      // finish a lock instead of restarting on every fresh contact.
+      const score=(!rocket&&e.seenBy.includes(u.id)?42:0)+(within?75:0)
+        +(flying?24:0)+(e.kind==="missile"?30:0)+(e.kind==="scout"?16:0)
+        -e.hpFrac/F*12-d*.42+(e.id===u.lockTarget?48:0);
+      if(score>high){high=score;best=e}
     }
-    if (o.contacts.some(e => e.kind !== "drone" && range(e, center) < 16)) lastContact = o.tick;
-    let runner = -1;
-    if (wing >= 0 && team.length >= 2 && center.owner === o.side && o.tick - lastContact > 140) {
-      let best = Infinity;
-      for (const u of team) {
-        const d = range(u, mid[wing]);
-        if (d < best) { best = d; runner = u.id; }
+    const d=best?dist(best,u):Infinity;
+    let hold=false;
+    if(best&&rocket){
+      pick.target=best.id;
+      const ready=u.reload<=1&&u.ammo!==0&&u.lockTarget===best.id&&u.lockTicks+1>=g.lockTicks;
+      // Leave 1.3 tiles for motion between observation and launch.
+      if(ready&&d>g.minRange/F+1.3&&d<g.maxRange/F-1.3&&lockWindow(o,best,team)){
+        pick.fire=true;
       }
+      hold=d<(fast?34:36) && d>9 && u.ammo!==0;
+    }else if(best){
+      // Make the final approach between shots, brake for the next shot.
+      hold=d<(wait?28:17)||(d<g.maxRange/F&&u.reload<10);
+      const t=Math.ceil(Math.max(0,d*F-s.radius)/g.shellSpeed);
+      const ax=Math.round(best.x+best.speed*t*Math.cos(best.heading*rad));
+      const ay=Math.round(best.y+best.speed*t*Math.sin(best.heading*rad));
+      const x=(ax-u.x)/F,y=(ay-u.y)/F,r2=x*x+y*y;
+      const aligned=Math.abs(diff(u.turret,bearing(x,y)))<s.turretRate-2;
+      const clearShot=!team.some(a=>{
+        if(a.id===u.id||a.kind==="drone")return false;
+        const xx=(a.x-u.x)/F,yy=(a.y-u.y)/F,q=xx*x+yy*y;
+        return q>0&&q<r2&&(x*yy-y*xx)**2<.63*r2;
+      });
+      pick.aimAt=[ax,ay];
+      if(u.ammo!==0&&u.reload<=1&&aligned&&d*F<g.maxRange&&clearShot)pick.fire=true;
     }
-    // A leading, isolated survivor already at the wing needn't cross back
-    // through the center unless the opponent starts scoring there.
-    if (team.length === 1 && wing >= 0 && range(team[0],mid[wing]) < 10
-        && o.score[o.side] > o.score[1-o.side] && center.owner !== 1-o.side) runner = team[0].id;
-    return { units: team.map(u => command(o, u, u.id === runner ? wing : central, team)) };
+    // Pause on a short break in shared sight before following the tank.
+    if(rocket&&best&&d<38){mem.keep=o.tick+(fast?0:90);}
+    if(rocket&&!best&&o.tick<mem.keep&&u.ammo!==0)hold=true;
+    // Let the opening missile exchange play out before entering center.
+    if(wait&&!rocket&&o.tick<rules.objectives.centreOpensAt+100&&dist(u,mid)<22)hold=true;
+    const resupply=(u.ammo===0&&o.tick<rules.maxTicks-500)||(rocket&&u.reload>90&&u.ammo<5&&dist(u,home)<12);
+    Object.assign(pick,drive(o,u,resupply?home:mid,team,!resupply&&hold));
+    if(!resupply&&rocket&&best&&d<((best.kind==='drone'||best.kind==='missile')?25:32)&&dist(u,home)>4){
+      const a=bearing(best.x-u.x,best.y-u.y);
+      Object.assign(pick,move(a,u,Math.abs(diff(u.heading,a))<520?-1:0,s));
+    }
+    // Put frontal armor toward the threat. Avoid long shots at speed.
+    if(!rocket&&hold&&best){
+      pick.steer=move(bearing(best.x-u.x,best.y-u.y),u,0,s).steer;
+      if(pick.fire&&d>8&&Math.abs(u.speed)*d>s.maxSpeed*8)pick.fire=false;
+    }
+    if(pick.fire&&!rocket)pick.steer=0;
+    return pick;
   }
-  return {draft: () => ["mbt","mbt","mbt"], hello, tick};
+  function tick(o){
+    if(o.contacts.some(e=>e.kind==="scout"||e.kind==="apc"||e.kind==="mbt"))formationUntil=o.tick+600;
+    const team=o.units.filter(a=>a.alive);
+    return {units:team.map(u=>command(o,u,team))};
+  }
+  return {draft:()=>lineup.slice(),hello,tick};
 })();

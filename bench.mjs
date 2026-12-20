@@ -17,7 +17,7 @@ assert.equal(rules.version,'s3.0.1');
 assert.equal(rules_hash,'9b40fd0b');
 const options={rules,terrain:{heightClamp:true}};
 const bots={},sha={};
-for(const [id,file] of [['v1','v1.js'],['v2','controller.js']]){
+for(const [id,file] of [['v1','v1.js'],['v2','v2.js']]){
   const url=new URL(file,import.meta.url);
   sha[id]=digest(readFileSync(url));
   await import(url.href);

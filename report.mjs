@@ -6,7 +6,7 @@ const parts=process.argv.slice(2).map(file=>JSON.parse(readFileSync(file,'utf8')
 assert(parts.length>0,'Pass the JSON produced by bench.mjs');
 parts.sort((a,b)=>a.part-b.part);
 const sha=parts[0].sha;
-for(const [id,file] of [['v1','v1.js'],['v2','controller.js']]){
+for(const [id,file] of [['v1','v1.js'],['v2','v2.js']]){
   assert.equal(createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex'),sha[id]);
 }
 for(const [i,p] of parts.entries()){

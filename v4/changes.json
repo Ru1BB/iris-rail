@@ -1,0 +1,102 @@
+{
+  "test": {
+    "duo": {
+      "v2": 33,
+      "v3": 146,
+      "v4": 187,
+      "fromLossToWin": 45,
+      "fromWinToLoss": 4,
+      "lossByElimination": [
+        37,
+        5
+      ],
+      "lossByScore": [
+        9,
+        0
+      ],
+      "trials": 192
+    },
+    "hunter": {
+      "v2": 188,
+      "v3": 89,
+      "v4": 151,
+      "fromLossToWin": 79,
+      "fromWinToLoss": 17,
+      "lossByElimination": [
+        91,
+        35
+      ],
+      "lossByScore": [
+        12,
+        6
+      ],
+      "trials": 192
+    },
+    "holder": {
+      "v2": 189,
+      "v3": 159,
+      "v4": 180,
+      "fromLossToWin": 32,
+      "fromWinToLoss": 11,
+      "lossByElimination": [
+        20,
+        1
+      ],
+      "lossByScore": [
+        13,
+        11
+      ],
+      "trials": 192
+    }
+  },
+  "repeat": {
+    "holder": {
+      "v2": 127,
+      "v3": 93,
+      "v4": 122,
+      "fromLossToWin": 35,
+      "fromWinToLoss": 6,
+      "lossByElimination": [
+        19,
+        1
+      ],
+      "lossByScore": [
+        16,
+        5
+      ],
+      "trials": 128
+    },
+    "hunter": {
+      "v2": 125,
+      "v3": 61,
+      "v4": 105,
+      "fromLossToWin": 51,
+      "fromWinToLoss": 7,
+      "lossByElimination": [
+        58,
+        21
+      ],
+      "lossByScore": [
+        9,
+        2
+      ],
+      "trials": 128
+    },
+    "duo": {
+      "v2": 21,
+      "v3": 94,
+      "v4": 119,
+      "fromLossToWin": 31,
+      "fromWinToLoss": 6,
+      "lossByElimination": [
+        30,
+        9
+      ],
+      "lossByScore": [
+        4,
+        0
+      ],
+      "trials": 128
+    }
+  }
+}

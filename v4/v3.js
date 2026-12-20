@@ -1,0 +1,236 @@
+// Iris Rail v3 / Armor S3.0.1, developed with OpenAI Codex.
+// No network, opponent metadata or replay access. Reset all match state in hello.
+globalThis.controller = (() => {
+  const lineup = ["missile","missile","scout","drone"];
+  const F=65536, rad=Math.PI/2048;
+  const bearing=(x,y)=>Math.round(Math.atan2(y,x)/rad)&4095;
+  const diff=(a,b)=>((b-a+2048)&4095)-2048;
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)/F;
+  const unit=x=>Math.max(-1,Math.min(1,x));
+  const move=(angle,u,speed,spec)=>({
+    steer:Math.round(F*unit(diff(u.heading,angle)/spec.turnRate)),
+    throttle:Math.round(F*speed)
+  });
+  let formationUntil,terrainMap,reservations, rules,home,mid,px,py,hx,hy,W,H,open,fields,plans;
+  function field(p){
+    // Reverse search. No diagonal shortcuts through building corners.
+    const d=new Uint16Array(W*H); d.fill(65535);
+    const q=new Uint16Array(W*H);
+    let end=0;
+    for(let j=-1;j<=1;++j)for(let i=-1;i<=1;++i){
+      const k=(j+(p.y>>16))*W+i+(p.x>>16);
+      if(open[k]){d[k]=0;q[end++]=k}
+    }
+    for(let head=0;head<end;++head){
+      const k=q[head];
+      for(const v of [k-W,k+1,k+W,k-1]){
+        if(open[v]&&d[v]===65535){q[end++]=v;d[v]=d[k]+1}
+      }
+    }
+    return d;
+  }
+  function hello(h){
+    formationUntil=0;reservations={};terrainMap=h.map;rules=h.rules;W=h.map.width;H=h.map.height;
+    home={x:(h.map.spawns[h.side][0]+.5)*F,y:(h.map.spawns[h.side][1]+.5)*F};
+    const points=h.objectives;
+    mid=points.reduce((p,q)=>q.weight>p.weight?q:p);
+    hx=(mid.x-home.x)/F/dist(mid,home);hy=(mid.y-home.y)/F/dist(mid,home);
+    px=-hy;py=hx;
+    open=new Uint8Array(W*H);
+    for(let i=W;i<open.length-W;i++){
+      if(i%W&&i%W!==W-1&&rules.terrainSpeed[h.map.terrain[i]]>0)open[i]=1;
+    }
+    fields=new Map([mid,home].map(p=>[p,field(p)]));plans={};
+    for(const u of h.units){
+      plans[u.id]={keep:0,escortUntil:0,ranged:false,wait:0,reverse:0,attempts:0,driving:false};
+    }
+  }
+  function clear(x,y,dx,dy){
+    let i=x|0,j=y|0;
+    const steps=Math.ceil(4*Math.max(Math.abs(dx),Math.abs(dy)));
+    for(let n=1;n<=steps;n++){
+      const a=(x+n*dx/steps)|0,b=(y+n*dy/steps)|0;
+      if(!open[b*W+a] || (a!==i&&b!==j&&!open[b*W+i]&&!open[j*W+a]))return false;
+      i=a;j=b;
+    }
+    return true;
+  }
+  function road(u,p){
+    const x=u.x/F,y=u.y/F,tx=p.x/F,ty=p.y/F;
+    if(dist(u,p)<10&&clear(x,y,tx-x,ty-y))return bearing(tx-x,ty-y);
+    const f=fields.get(p);
+    let k=(x|0)+(y|0)*W,a=tx-x,b=ty-y;
+    for(let i=0;i<7;i++){
+      const dx=tx-(k%W+.5),dy=ty-((k/W|0)+.5);
+      const vx=dx>0?1:-1,vy=dy>0?W:-W;
+      const row=Math.abs(dx)>Math.abs(dy);
+      const first=row?vx:vy,second=row?vy:vx;
+      if(f[k+first]<f[k])k+=first;
+      else if(f[k+second]<f[k])k+=second;
+      else if(f[k-second]<f[k])k-=second;
+      else if(f[k-first]<f[k])k-=first;
+      else break;
+      const ax=k%W+.5-x,ay=(k/W|0)+.5-y;
+      if(i&&!clear(x,y,ax,ay))break;
+      a=ax;b=ay;
+    }
+    return bearing(a,b);
+  }
+  function drive(o,u,p,team,stop){
+    const s=rules.units[u.kind],plan=plans[u.id];
+    let angle=road(u,p),speed=1;
+    const brake=Math.max(0,u.speed)**2/(2*s.accel*F);
+    if(dist(u,p)<(p===home?1.65:2.6)+brake || stop) speed=0;
+    if(speed){
+      for(const a of team){
+        if(a.id===u.id||a.kind==="drone"||dist(u,a)>2)continue;
+        const da=diff(angle,bearing(a.x-u.x,a.y-u.y));
+        if(Math.abs(da)<440)angle+=(da<20?1:-1)*(540-Math.abs(da));
+      }
+    }
+    if(plan.driving&&u.blocked&&speed&&(u.stunnedUntil||0)<=o.tick)plan.wait++;
+    else plan.wait=0;
+    if(plan.wait>13){plan.reverse=16;plan.attempts++;plan.wait=0}
+    if(plan.reverse){
+      plan.reverse--;speed=-.85;
+      angle=u.heading+(plan.attempts%2===0?1:-1)*s.turnRate;
+    }else{
+      const turn=Math.abs(diff(u.heading,angle));
+      if(turn>480)speed=0;
+      else if(turn>180)speed*=.58;
+    }
+    plan.driving=speed>0;
+    return move(angle,u,speed,s);
+  }
+  // A recent anti-air sighting plus a long-range threat calls for a rear orbit.
+  // Keep the ordinary forward sweep against unsupported ground squads.
+  function air(o,u){
+    const plan=plans[u.id];
+    for(const e of o.contacts){
+      if(e.kind==="scout"||e.kind==="apc")plan.escortUntil=o.tick+220;
+      if(e.kind==="drone"||e.kind==="missile")plan.ranged=true;
+    }
+    const escort=plan.ranged&&o.tick<plan.escortUntil;
+    const side=9*Math.cos(o.tick*.017),depth=escort?-16:(o.tick>=formationUntil?0:5);
+    const stolen=o.objectives.find(p=>p.owner===1-o.side&&p.weight<=2);
+    const anchor=stolen&&o.tick%930>510?stolen:mid;
+    let dx=anchor.x/F+side*px+depth*hx-u.x/F;
+    let dy=anchor.y/F+side*py+depth*hy-u.y/F;
+    const danger=o.contacts.filter(e=>e.kind==="scout"||e.kind==="apc"||(escort&&e.kind==="missile")).sort((a,b)=>dist(a,u)-dist(b,u))[0];
+    if(danger&&dist(u,danger)<(escort?22:20)){
+      dx=(u.x-danger.x)/F;dy=(u.y-danger.y)/F;
+    }
+    const a=bearing(dx,dy),v=Math.hypot(dx,dy)<2?0:Math.abs(diff(u.heading,a))>480?0:1;
+    return {id:u.id,...move(a,u,v,rules.units.drone)};
+  }
+
+  // On side 1, lock is checked after side 0 moves but before our orders move us.
+  // Predict one frame only for moving contacts on launch frames.
+  function lockWindow(o,e,team){
+    if(!o.side||!e.speed)return true;
+    const x=e.x+Math.cos(e.heading*rad)*e.speed,y=e.y+Math.sin(e.heading*rad)*e.speed;
+    if(x<0||y<0||x>=W*F||y>=H*F)return true;
+    function reach(a,x,y){
+      const end=(x>>16)+(y>>16)*W,dx=x-a.x,dy=y-a.y;
+      let i=a.x>>16,j=a.y>>16,k=i+W*j;
+      let range=rules.units[a.kind].sensorRange;
+      const z0=terrainMap.heights[k]+rules.units[a.kind].eyeHeight;
+      const z1=terrainMap.heights[end]+(rules.units[e.kind].eyeHeight>>1);
+      const ix=dx<0?-1:1,iy=dy<0?-1:1;
+      let mist=terrainMap.fog[k]===1;
+      let tx=dx?((i+(ix>0))*F-a.x)/dx:Infinity,ty=dy?((j+(iy>0))*F-a.y)/dy:Infinity;
+      const sx=F/Math.abs(dx),sy=F/Math.abs(dy);
+      for(let n=0;k!==end&&n<W+H;n++){
+        const entry=Math.min(tx,ty);
+        if(tx===entry){i+=ix;tx+=sx}
+        if(ty===entry){j+=iy;ty+=sy}
+        k=i+W*j;
+        const tile=terrainMap.terrain[k];
+        if(tile===1)range*=rules.forestSensorFactor/F;
+        if(terrainMap.fog[k]===1)mist=true;
+        const q=z1<z0?Math.min(tx,ty,1):entry;
+        if(k!==end&&(tile===6||terrainMap.heights[k]>z0+(z1-z0)*q))return 0;
+      }
+      return mist?range*rules.fogSensorFactor/F:range;
+    }
+    return team.some(a=>{
+      if(!e.seenBy.includes(a.id))return false;
+      const dx=x-a.x,dy=y-a.y,dd=dx*dx+dy*dy;
+      for(const cloud of o.smokes){
+        if(cloud.until<=o.tick)continue;
+        const cx=cloud.x-a.x,cy=cloud.y-a.y,t=Math.min(1,Math.max(0,(cx*dx+cy*dy)/(dd||1)));
+        if((cx-t*dx)**2+(cy-t*dy)**2<=cloud.radius**2)return false;
+      }
+      const next=reach(a,x,y),mr=rules.muzzleReveal;
+      if(dd<=next**2)return true;
+      // Infer muzzle reveal only from the *current* sightline, not the next one.
+      return !!mr&&dd<=(next*mr.rangeMult/F)**2&&Math.hypot(e.x-a.x,e.y-a.y)>reach(a,e.x,e.y)+2;
+    });
+  }
+
+  function command(o,u,team){
+    if(!o.canMove)return {id:u.id};
+    if(u.kind==="drone")return air(o,u);
+    const s=rules.units[u.kind],g=s.gun,rocket=u.kind==="missile";
+    const fast=o.tick>=formationUntil;
+    const pick={id:u.id};
+    let best,high=-Infinity;
+    for(const e of o.contacts){
+      const flying=e.kind==="drone";
+      // Reserve low-HP targets during flight, including across later ticks.
+      // Healthy armored units can still take two simultaneous rounds.
+      if(rocket && reservations[e.id]>o.tick && (flying||e.kind==='scout'||e.hpFrac*rules.units[e.kind].hp/F<54))continue;
+      if(flying&&!g.antiAir&&!rocket)continue;
+      const d=dist(e,u),within=(d*F>=g.minRange&&d*F<=g.maxRange);
+      const score=(within?75:0)+(flying?24:0)+(e.kind==="missile"?30:0)+(e.kind==="scout"?16:0)
+        -e.hpFrac/F*12-d*.42+(e.id===u.lockTarget?48:0);
+      if(score>high){high=score;best=e}
+    }
+    const d=best?dist(best,u):Infinity;
+    let hold=false;
+    if(best&&rocket){
+      pick.target=best.id;
+      const ready=u.reload<=1&&u.ammo!==0&&u.lockTarget===best.id&&u.lockTicks+1>=g.lockTicks;
+      // Leave 1.3 tiles for motion between observation and launch.
+      if(ready&&d>g.minRange/F+1.3&&d<g.maxRange/F-1.3&&lockWindow(o,best,team)){
+        pick.fire=true;
+        // Extra time covers a moving target and a curved flight path.
+        reservations[best.id]=o.tick+Math.ceil(1.1*d)+2;
+      }
+      hold=d<(fast?34:36) && d>9 && u.ammo!==0;
+    }else if(best){
+      // Brake for ground fire, keep chasing airborne targets.
+      hold=best.kind!=="drone"&&d*F<g.maxRange;
+      const t=Math.ceil(Math.max(0,d*F-s.radius)/g.shellSpeed);
+      const ax=Math.round(best.x+best.speed*t*Math.cos(best.heading*rad));
+      const ay=Math.round(best.y+best.speed*t*Math.sin(best.heading*rad));
+      const x=(ax-u.x)/F,y=(ay-u.y)/F,r2=x*x+y*y;
+      const aligned=Math.abs(diff(u.turret,bearing(x,y)))<s.turretRate-2;
+      const clearShot=!team.some(a=>{
+        if(a.id===u.id||a.kind==="drone"&&!g.antiAir)return false;
+        const xx=(a.x-u.x)/F,yy=(a.y-u.y)/F,q=xx*x+yy*y;
+        return q>0&&q<r2&&(x*yy-y*xx)**2<.63*r2;
+      });
+      pick.aimAt=[ax,ay];
+      if(u.ammo!==0&&u.reload<=1&&aligned&&d*F<g.maxRange&&clearShot)pick.fire=true;
+    }
+    // A brief loss of shared vision should not pull both launchers into a tank.
+    const mem=plans[u.id];
+    if(rocket&&best&&d<38){mem.keep=o.tick+(fast?0:90);}
+    if(rocket&&!best&&o.tick<mem.keep&&u.ammo!==0)hold=true;
+    const resupply=(u.ammo===0&&o.tick<rules.maxTicks-500)||(rocket&&u.reload>90&&u.ammo<5&&dist(u,home)<12);
+    Object.assign(pick,drive(o,u,resupply?home:mid,team,!resupply&&hold));
+    if(!resupply&&rocket&&best&&d<((best.kind==='drone'||best.kind==='missile')?25:32)&&dist(u,home)>4){
+      const a=bearing(best.x-u.x,best.y-u.y);
+      Object.assign(pick,move(a,u,Math.abs(diff(u.heading,a))<520?-1:0,s));
+    }
+    if(pick.fire&&!rocket)pick.steer=0;
+    return pick;
+  }
+  function tick(o){
+    if(o.contacts.some(e=>e.kind==="scout"||e.kind==="apc"||e.kind==="mbt"))formationUntil=o.tick+600;
+    const team=o.units.filter(a=>a.alive);
+    return {units:team.map(u=>command(o,u,team))};
+  }
+  return {draft:()=>lineup.slice(),hello,tick};
+})();
