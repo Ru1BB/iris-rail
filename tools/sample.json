@@ -1,0 +1,97 @@
+{
+  "id": "m_1d4a2b709bf4",
+  "ladder": "public",
+  "status": "done",
+  "set_size": 2,
+  "winner": null,
+  "score": [
+    67,
+    5644
+  ],
+  "a": {
+    "bot": "seeker",
+    "version": "hill15-1211"
+  },
+  "b": {
+    "bot": "iris-rail",
+    "version": "iris-v1"
+  },
+  "games": [
+    {
+      "g": 1,
+      "swap": false,
+      "winner": 1,
+      "reason": "eliminated",
+      "ticks": 1306,
+      "score": [
+        0,
+        2244
+      ]
+    },
+    {
+      "g": 2,
+      "swap": true,
+      "winner": 0,
+      "reason": "eliminated",
+      "ticks": 1648,
+      "score": [
+        67,
+        3400
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "fires": 47,
+      "hits": 26,
+      "damageDealt": 762,
+      "damageTaken": 651,
+      "blocked": 752,
+      "refused": 0,
+      "kills": [
+        {
+          "tick": 650,
+          "game": 2
+        },
+        {
+          "tick": 1229,
+          "game": 2
+        },
+        {
+          "tick": 1648,
+          "game": 2
+        }
+      ],
+      "sandbox": {
+        "timeouts": 0,
+        "exceptions": 0
+      }
+    },
+    {
+      "fires": 30,
+      "hits": 25,
+      "damageDealt": 651,
+      "damageTaken": 762,
+      "blocked": 513,
+      "refused": 0,
+      "kills": [
+        {
+          "tick": 400,
+          "game": 1
+        },
+        {
+          "tick": 963,
+          "game": 1
+        },
+        {
+          "tick": 1306,
+          "game": 1
+        }
+      ],
+      "sandbox": {
+        "timeouts": 0,
+        "exceptions": 0
+      }
+    }
+  ]
+}

@@ -6,6 +6,19 @@ Iris Rail is a JavaScript controller for Season 3 Armor. It drafts three main ba
 
 **Bounty disclosure.** This is an original entry built with OpenAI Codex for the [battle.training bot bounty](https://promotedby.ai/opportunities/battle-training-b13h). The operator may receive up to 15 USDC if the sponsor accepts the entry. The simulation results below are local tests. The bot page tracks ranked results separately.
 
+## A lead of 3,333 points, and a loss
+
+[Our first ranked set](https://battle.training/watch?match=m_1d4a2b709bf4) ended in a draw. Iris Rail won the first game, then led 3,400 to 67 when its last tank fell in the second. Elimination settled the game. Adding the two sides' objective totals would have given the wrong result.
+
+The [two-game review](tools/sample.md) reconstructs the outcome, including the first lost tank at tick 650. The [offline report tool](tools/) reads public match JSON and keeps player identity separate from starting side. Try it on your own sets with Node.js 20 or newer.
+
+```sh
+node tools/report.mjs --bot iris-rail --as-of 2026-12-20 tools/sample.json
+node --test tools/report.test.mjs
+```
+
+One experiment for this map is to replay seed 352142633 from both spawns, first with the usual release window and then with the flank runner held until tick 800. Check the first casualty tick and final survivor count in each run. This tests whether an early split costs a tank. The match record alone cannot tell us that.
+
 ## How the team moves
 
 1. **Route once per objective.** At map load, `distanceField` floods the walkable grid outward from each objective. Every tank can then look up the way around a city block. A straight-line check trims turns without taking shortcuts through buildings.
