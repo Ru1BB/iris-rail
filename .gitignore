@@ -1,5 +1,6 @@
 /sdk/
 /replays/
+/trials.json
 node_modules/
 .env*
 *.dpapi

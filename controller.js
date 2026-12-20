@@ -1,4 +1,5 @@
-// Armor, season 3. All navigation distances are in tiles; orders use Q16.16.
+// Iris Rail v2 candidate. Built with OpenAI Codex, for battle.training Armor s3.0.1.
+// All navigation distances are in tiles; orders use Q16.16.
 globalThis.controller = (() => {
   const F = 65536, TURN = 4096, RAD = 2 * Math.PI / TURN;
   const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
@@ -6,6 +7,7 @@ globalThis.controller = (() => {
   const turn = (a, b) => ((b - a + 2048) & 4095) - 2048;
   const range = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / F;
   let W, H, open, spec, central, wing, flow, lanes, mid, friendly, lastContact;
+  let forward, probeUntil, map, forestLimit, regroupUntil;
   const index = (x, y) => (x | 0) + W * (y | 0);
 
   // One flood per destination, shared by the squad. Mark tiles by their
@@ -52,15 +54,25 @@ globalThis.controller = (() => {
       if (dist < best) { wing = i; best = dist; }
     }
     const len = Math.hypot(hx, hy) || 1;
+    forward = bearing(-hx, -hy) & 4095;
+    map = h.map;
+    forestLimit = h.rules.forestStopsShellsAfter;
+    // City blocks break sight lines. Move directly into the plaza there.
+    // Elsewhere group up before the center can score, but get to a narrow
+    // bridge sooner so that we don't concede both access lanes.
+    const opens = h.rules.objectives.centreOpensAt;
+    regroupUntil = map.family === "city" ? 0 : opens - (map.family === "bridge" ? 10 : 5)*h.rules.tickHz;
+    probeUntil = -1;
     const sorted = h.units.slice().sort((a,b) => (a.y - b.y)*hx - (a.x - b.x)*hy);
     lanes = {};
     for (let i = 0; i < sorted.length; ++i) {
-      const lateral = (i - 1) * 2.5, depth = i === 1 ? -1 : 1;
+      const lateral = (i - 1) * 2.5;
+      const depth = map.family === "city" ? (i === 1 ? -1 : 1) : 3;
       lanes[sorted[i].id] = {
         dx: (hx * depth - hy * lateral) / len,
         dy: (hy * depth + hx * lateral) / len,
         side: i === 0 ? -1 : 1,
-        stuck: 0, reverse: 0
+        stuck: 0, reverse: 0, roam: -1, hp: spec.hp, track: -1
       };
     }
     flow = [];
@@ -113,6 +125,24 @@ globalThis.controller = (() => {
     return false;
   }
 
+  // A shared contact may still be behind cover for this particular unit.
+  // Sample the map only for indirect sightings, before committing ammo.
+  function channel(u, dx, dy) {
+    const x = u.x/F, y = u.y/F;
+    const n = Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))*2);
+    const z0 = map.heights[index(x,y)] + spec.eyeHeight;
+    const end = index(x+dx,y+dy);
+    const dz = (map.ground || map.heights)[end] + 3 - z0;
+    let forest = 0, prev = -1;
+    for (let i=1; i<n; i++) {
+      const k = index(x+dx*i/n, y+dy*i/n);
+      if (map.terrain[k] === 6 || map.heights[k] > z0 + dz*i/n) return false;
+      if (forestLimit && k !== prev && map.terrain[k] === 1 && ++forest >= forestLimit) return false;
+      prev = k;
+    }
+    return true;
+  }
+
   function target(u, enemies, team) {
     let best = null, high = -Infinity;
     for (const e of enemies) {
@@ -124,10 +154,11 @@ globalThis.controller = (() => {
       const ay = Math.round(e.y + Math.sin(e.heading*RAD) * time * e.speed);
       const dx = (ax-u.x)/F, dy = (ay-u.y)/F;
       const friendlyBlock = friendlyInLine(u, dx, dy, team);
-      const visual = e.seenBy.includes(u.id);
+      const direct = e.seenBy.includes(u.id);
+      const visual = direct || (d <= 30 && channel(u,dx,dy));
       const danger = e.kind === "mbt" || e.kind === "missile";
-      const value = (visual ? 14 : 0) + (danger ? 12 : 0) - d*0.55
-        - e.hpFrac/F*15 + (range(e, mid[central]) < 7 ? 5 : 0)
+      const value = (visual ? 35 : 0) + (danger ? 12 : 0) - d*0.35
+        - e.hpFrac/F*32 + (range(e, mid[central]) < 7 ? 5 : 0)
         - (friendlyBlock ? 60 : 0) - (d*F > spec.gun.maxRange ? 80 : 0);
       if (value > high) {
         high = value;
@@ -140,10 +171,13 @@ globalThis.controller = (() => {
   function command(o, u, dest, team) {
     const lane = lanes[u.id], p = mid[dest], shot = target(u, o.contacts, team);
     const order = {id:u.id};
-    if (shot) order.aimAt = [shot.ax, shot.ay];
-    else {
+    if (shot) {
+      order.aimAt = [shot.ax, shot.ay];
+      lane.track = o.tick + 85;
+      lane.angle = shot.angle & 4095;
+    } else {
       const dx = mid[central].x - u.x, dy = mid[central].y - u.y;
-      order.turret = Math.hypot(dx,dy) > 9*F ? bearing(dx,dy) & 4095 : u.heading;
+      order.turret = o.tick < lane.track ? lane.angle : Math.hypot(dx,dy) > 9*F ? bearing(dx,dy) & 4095 : forward;
     }
     if (!o.canMove) return order;
 
@@ -160,9 +194,30 @@ globalThis.controller = (() => {
         if (Math.abs(diff) < 400) face += (diff < 0 ? 1 : -1) * (570 - Math.abs(diff));
       }
     }
-    if (shot && shot.d < 20 && !shot.friendlyBlock && shot.visual) {
-      if (near || (shot.d < 10 && range(u,p) < 11)) { face = shot.angle; drive = 0; }
+    if (shot && shot.d < 30 && !shot.friendlyBlock && shot.visual) {
+      if (near || shot.d < 18) { face = shot.angle; drive = 0; }
       if (u.reload < 12 && u.ammo !== 0) drive = 0;
+    }
+    // A visible threat or a warning overrides the opening regroup.
+    if (!shot && o.tick < regroupUntil && range(u,p) < 13) {
+      drive = 0;
+      face = forward;
+    }
+    // Break a static hold when taking unseen damage. A new sighting
+    // immediately gives priority back to the normal combat controller.
+    if (o.tick < probeUntil && !shot && range(u,p) < 11) {
+      // Cross a nearby tile boundary instead of retracing the approach.
+      face = forward + TURN / 128;
+      drive = 1;
+    }
+    // Keep moving between warnings so the next impact is less likely to
+    // land on a stationary cluster. Don't pivot into the impact circle.
+    if (o.incoming.some(s => range(s,u) < 6)) lane.roam = o.tick + 220;
+    if (o.tick < lane.roam && range(u,p) < 10) {
+      const a = Math.atan2(u.y-p.y,u.x-p.x) + 1.48;
+      face = bearing(p.x/F + 5*Math.cos(a) - u.x/F, p.y/F + 5*Math.sin(a) - u.y/F);
+      drive = 1;
+      if (o.incoming.some(s => range(s,u) < 3.4)) face = u.heading;
     }
     lane.stuck = (u.blocked && drive) ? lane.stuck+1 : 0;
     if (lane.stuck >= 18) { lane.reverse = 19; lane.side *= -1; lane.stuck = 0; }
@@ -187,6 +242,15 @@ globalThis.controller = (() => {
   function tick(o) {
     const team = o.units.filter(u => u.alive);
     const center = o.objectives[central];
+    for (const u of team) {
+      const lane = lanes[u.id];
+      if (u.hp < lane.hp && !o.contacts.some(e => e.kind !== "drone" && e.seenBy.includes(u.id))
+          && o.tick >= lane.roam && range(u,center) < 12) {
+        lastContact = o.tick;
+        probeUntil = o.tick + 100;
+      }
+      lane.hp = u.hp;
+    }
     if (o.contacts.some(e => e.kind !== "drone" && range(e, center) < 16)) lastContact = o.tick;
     let runner = -1;
     if (wing >= 0 && team.length >= 2 && center.owner === o.side && o.tick - lastContact > 140) {
@@ -196,6 +260,10 @@ globalThis.controller = (() => {
         if (d < best) { best = d; runner = u.id; }
       }
     }
+    // A leading, isolated survivor already at the wing needn't cross back
+    // through the center unless the opponent starts scoring there.
+    if (team.length === 1 && wing >= 0 && range(team[0],mid[wing]) < 10
+        && o.score[o.side] > o.score[1-o.side] && center.owner !== 1-o.side) runner = team[0].id;
     return { units: team.map(u => command(o, u, u.id === runner ? wing : central, team)) };
   }
   return {draft: () => ["mbt","mbt","mbt"], hello, tick};

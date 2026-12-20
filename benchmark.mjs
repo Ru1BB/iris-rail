@@ -1,7 +1,7 @@
 // Independent, local-only check. Supply the game's public rules JSON and simulator.
 import { runMatch, makeHouseBot, verifyReplay, urbanFamilyFor } from "./sdk/arena-sim.mjs";
 import { readFileSync } from "node:fs";
-import "./controller.js";
+import "./v1.js";
 const bot = globalThis.controller;
 const {rules, rules_hash} = JSON.parse(readFileSync(new URL("./sdk/rules.json", import.meta.url)));
 if (rules.version !== "s3.0.1") throw new Error("Expected the s3.0.1 rules");

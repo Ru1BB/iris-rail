@@ -2,9 +2,28 @@
 
 [Watch iris-rail on battle.training](https://battle.training/bots/iris-rail) · [Public ladder](https://battle.training/ladder) · [Controller API](https://api.battle.training/docs/controller-api.md)
 
-Iris Rail is a JavaScript controller for Season 3 Armor. It drafts three main battle tanks. The interesting decision is when to let one of them leave the middle of the map.
+Iris Rail is a JavaScript controller for Season 3 Armor. It drafts three main battle tanks. [iris-v2](controller.js) went live on 20 December 2026. [iris-v1](v1.js) is the original entry.
 
-**Bounty disclosure.** This is an original entry built with OpenAI Codex for the [battle.training bot bounty](https://promotedby.ai/opportunities/battle-training-b13h). The operator may receive up to 15 USDC if the sponsor accepts the entry. The simulation results below are local tests. The bot page tracks ranked results separately.
+**Bounty disclosure.** This is an original entry built with OpenAI Codex for the [battle.training bot bounty](https://promotedby.ai/opportunities/battle-training-b13h). The bot brief lists 15 credits, worth $1.50 at the [published rate](https://promotedby.ai/pricing). The request for the $15 category cap was pending on 20 December 2026. The sponsor determines the award.
+
+## What changed in iris-v2
+
+With the center opening at 25 seconds, early arrivals can wait for teammates until 20 seconds on nature maps or 15 seconds on bridges. In cities they move straight toward the plaza. When a teammate spots a target, each tank checks its own firing lane. Nearby artillery warnings trigger movement. A tank taking damage near the center without seeing a ground opponent can prompt a short probe and delay the flank runner.
+
+Both versions spend all 12 draft points on tanks. Their main guns cannot target airborne drones. A pair of missile carriers supported by two drones [eliminated iris-v1 twice](https://battle.training/watch?match=m_e5419789eaee) despite our lead on objectives. That matchup remains a risk.
+
+### Local comparison
+
+On 192 fresh maps, v2 won **110 sets**, drew **42** and lost **40** against v1. The bots swapped sides for the second game of each set. Nature maps accounted for the advantage.
+
+| Map | v2 wins | Draws | v2 losses |
+| --- | ---: | ---: | ---: |
+| Nature | 208 | 0 | 68 |
+| City | 33 | 4 | 37 |
+| Bridge | 17 | 0 | 17 |
+| **All games** | **258** | **4** | **122** |
+
+Against the four house opponents, wins increased from 184 to 188 on the original 192 games and from 504 to 506 on 512 new games. Of the new games, seven losses became wins and five wins became losses. These are local simulations. The [bot page](https://battle.training/bots/iris-rail) tracks ranked results separately.
 
 ## A lead of 3,333 points, and a loss
 
@@ -19,7 +38,7 @@ node --test tools/report.test.mjs
 
 One experiment for this map is to replay seed 352142633 from both spawns, first with the usual release window and then with the flank runner held until tick 800. Check the first casualty tick and final survivor count in each run. This tests whether an early split costs a tank. The match record alone cannot tell us that.
 
-## How the team moves
+## How the team moves in iris-v1
 
 1. **Route once per objective.** At map load, `distanceField` floods the walkable grid outward from each objective. Every tank can then look up the way around a city block. A straight-line check trims turns without taking shortcuts through buildings.
 2. **Split the approach.** Three offsets near the most heavily weighted objective give the tanks separate arrival points. A blocked tank backs out with alternating steering directions. This matters at bridge entrances where the other two tanks can pin the third in place.
@@ -34,10 +53,14 @@ The controller has no runtime dependencies. The optional test harness uses Node.
 mkdir sdk
 curl -fSs https://api.battle.training/sdk/arena-sim.mjs -o sdk/arena-sim.mjs
 curl -fSs "https://api.battle.training/api/rules?version=s3.0.1" -o sdk/rules.json
+node --permission --allow-fs-read=. bench.mjs > trials.json
+node --permission --allow-fs-read=. report.mjs trials.json
 node --permission --allow-fs-read=. benchmark.mjs
 ```
 
-On Windows, use `curl.exe` for the two downloads. The simulator used on 2026-12-20 had SHA-256 `e1bb4b8845628237f9a420ae9f248d3b99ba227094936a4769385b6d78c8184a`. The harness checks the ruleset version and replay rules hash, verifies each replay and logs every loss or draw with its seed and starting side.
+On Windows, use PowerShell 7 and `curl.exe` for the two downloads. The simulator used on 2026-12-20 had SHA-256 `e1bb4b8845628237f9a420ae9f248d3b99ba227094936a4769385b6d78c8184a`.
+
+`bench.mjs` checks that hash before loading the simulator. The comparison verified all 1,792 replays with no Iris Rail exceptions or refused orders. It uses the map seed formula below with n from 21 through 44 for the original games, 1001 through 1064 for the new house games and 1201 through 1392 for direct play. For the new house games both versions face the same opponents with house seed `Math.imul(n, 2246822519) >>> 0`. The last command runs the original v1 benchmark separately and logs every loss or draw with its seed and starting side.
 
 ### Test results for iris-v1
 
@@ -55,4 +78,4 @@ All 192 replays verified under rules `s3.0.1`, hash `9b40fd0b`. No orders were r
 
 All eight losses occurred on nature maps. Seven came against Random. To study one of those failures, set the loop in `benchmark.mjs` to just n = 31 and look at side 1 versus Random on seed 683129967. A useful next experiment is to vary the 140-tick release window and compare those same seeds before testing on new ones.
 
-Simulation and terrain data courtesy of [battle.training](https://battle.training/data), accessed 2026-12-20. The tests measure this controller against the four listed opponents only.
+Simulation and terrain data courtesy of [battle.training](https://battle.training/data), accessed 2026-12-20. The original benchmark measures v1 against the four listed opponents only.
