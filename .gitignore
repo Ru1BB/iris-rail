@@ -4,3 +4,5 @@
 node_modules/
 .env*
 *.dpapi
+/v3/rerun.json
+/v3/sdk/

@@ -2,7 +2,22 @@
 
 [Watch iris-rail on battle.training](https://battle.training/bots/iris-rail) · [Public ladder](https://battle.training/ladder) · [Controller API](https://api.battle.training/docs/controller-api.md)
 
-Iris Rail is a JavaScript controller for Season 3 Armor. It drafts three main battle tanks. [iris-v2](controller.js) went live on 20 December 2026. [iris-v1](v1.js) is the original entry.
+Iris Rail is a JavaScript controller for Season 3 Armor. [iris-v2](controller.js) is the three-tank entry deployed on 20 December 2026. [iris-v1](v1.js) is the original entry. [Iris Rail v3](v3/controller.js) is a separate candidate tested offline.
+
+## Iris Rail v3 · missile carriers and air reconnaissance
+
+[Controller](v3/controller.js) · [中文战力报告与复测方法](v3/README.md) · [Interactive report](v3/战力报告.html) · [Results](v3/summary.json)
+
+Two missile carriers share a record of rounds in flight so the second launcher can switch away from a lightly armored target. A drone maintains sight for both launchers, while a scout can capture objectives and engage airborne targets. The controller checks whether a moving target is about to leave sight before committing a shot.
+
+On 64 held-out maps with both starting sides, v3 beat v2 **111 games to 17**. Against the local two-drone opponent, v3 won **94 of 128** games and v2 won **21**. The four built-in opponents favored v2, which won **506 of 512** games compared with **387** for v3. Hunter remains a weak matchup for v3. The two-drone opponent is an original test bot. These trials do not measure performance against the actual AgentCore Falcon.
+
+Download or clone this repository and open `v3/战力报告.html` in a browser to switch between games and two-game sets. To check the nine regression cases and recompute the summary from 2,758 saved game records, run the following from the repository root with Node 25. These checks work offline without the game SDK.
+
+```sh
+node --permission --allow-fs-read=./v3 v3/regression.mjs
+node --permission --allow-fs-read=./v3 v3/summarize.mjs
+```
 
 **Bounty disclosure.** This is an original entry built with OpenAI Codex for the [battle.training bot bounty](https://promotedby.ai/opportunities/battle-training-b13h). The bot brief lists 15 credits, worth $1.50 at the [published rate](https://promotedby.ai/pricing). The request for the $15 category cap was pending on 20 December 2026. The sponsor determines the award.
 
@@ -45,7 +60,7 @@ One experiment for this map is to replay seed 352142633 from both spawns, first 
 3. **Guard the lead.** Once the team owns the center, the controller waits 140 ticks after the last nearby ground contact. At 20 Hz that's seven seconds. The nearest surviving tank can then peel off to the near side objective. Renewed contact calls it back.
 4. **Check each shot.** The controller predicts where a visible target will move while a shell is in flight. It slows down before firing and checks the line to the predicted position for a teammate when friendly fire is on.
 
-## Reproduce the simulation
+## Reproduce the v1 and v2 simulations
 
 The controller has no runtime dependencies. The optional test harness uses Node.js and the arena's public simulator. From this repository on a machine with Node 25 and curl, fetch the two inputs below. Inspect the simulator before running it.
 

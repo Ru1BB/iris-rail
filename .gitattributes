@@ -1,3 +1,4 @@
 # Keep the exact bytes used for the controller checksums.
 /controller.js text eol=lf
 /v1.js text eol=lf
+/v3/** text eol=lf

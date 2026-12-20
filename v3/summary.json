@@ -1,0 +1,1091 @@
+{
+  "versions": {
+    "v2": "b557fd289bb17f9a2ceea6f0d9dcde6723fd8667bdb07f5b76ffcb57169036c0",
+    "wing": "7c5d6813c7e3a76779cb97566c5bcfce2171c46603cef3e7a11410bde47a1468",
+    "controller": "7163e0db4342389752278c5027343afb63008fe0cd4c4ecc46161ac74cf8b60c"
+  },
+  "verified": 2758,
+  "test": {
+    "verified": 2176,
+    "maps": {
+      "nature": 43,
+      "bridge": 6,
+      "city": 15
+    },
+    "totals": {
+      "v3 vs v2": {
+        "W": 111,
+        "D": 0,
+        "L": 17,
+        "refused": 0,
+        "launched": 1308,
+        "hits": 1204,
+        "airLostEarly": 2
+      },
+      "wing vs hunter": {
+        "W": 26,
+        "D": 0,
+        "L": 102,
+        "refused": 1,
+        "launched": 464,
+        "hits": 409,
+        "airLostEarly": 88
+      },
+      "wing vs house": {
+        "W": 353,
+        "D": 0,
+        "L": 159,
+        "refused": 7,
+        "launched": 3326,
+        "hits": 2759,
+        "airLostEarly": 145
+      },
+      "wing vs common": {
+        "W": 438,
+        "D": 0,
+        "L": 202,
+        "refused": 7,
+        "launched": 3749,
+        "hits": 3047,
+        "airLostEarly": 270
+      },
+      "v3 vs random": {
+        "W": 115,
+        "D": 0,
+        "L": 13,
+        "refused": 0,
+        "launched": 710,
+        "hits": 694,
+        "airLostEarly": 23
+      },
+      "v3 vs house": {
+        "W": 387,
+        "D": 0,
+        "L": 125,
+        "refused": 0,
+        "launched": 3007,
+        "hits": 2953,
+        "airLostEarly": 103
+      },
+      "v3 vs common": {
+        "W": 481,
+        "D": 0,
+        "L": 159,
+        "refused": 0,
+        "launched": 3387,
+        "hits": 3328,
+        "airLostEarly": 224
+      },
+      "wing vs duo": {
+        "W": 85,
+        "D": 0,
+        "L": 43,
+        "refused": 0,
+        "launched": 423,
+        "hits": 288,
+        "airLostEarly": 125
+      },
+      "v3 vs brawler": {
+        "W": 118,
+        "D": 0,
+        "L": 10,
+        "refused": 0,
+        "launched": 891,
+        "hits": 871,
+        "airLostEarly": 9
+      },
+      "v2 vs random": {
+        "W": 126,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs house": {
+        "W": 506,
+        "D": 0,
+        "L": 6,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs common": {
+        "W": 527,
+        "D": 0,
+        "L": 113,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v3 vs holder": {
+        "W": 93,
+        "D": 0,
+        "L": 35,
+        "refused": 0,
+        "launched": 814,
+        "hits": 805,
+        "airLostEarly": 17
+      },
+      "v2 vs brawler": {
+        "W": 128,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v3 vs hunter": {
+        "W": 61,
+        "D": 0,
+        "L": 67,
+        "refused": 0,
+        "launched": 592,
+        "hits": 583,
+        "airLostEarly": 54
+      },
+      "v2 vs holder": {
+        "W": 127,
+        "D": 0,
+        "L": 1,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v3 vs duo": {
+        "W": 94,
+        "D": 0,
+        "L": 34,
+        "refused": 0,
+        "launched": 380,
+        "hits": 375,
+        "airLostEarly": 121
+      },
+      "v2 vs hunter": {
+        "W": 125,
+        "D": 0,
+        "L": 3,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "wing vs random": {
+        "W": 110,
+        "D": 0,
+        "L": 18,
+        "refused": 6,
+        "launched": 856,
+        "hits": 689,
+        "airLostEarly": 32
+      },
+      "v2 vs duo": {
+        "W": 21,
+        "D": 0,
+        "L": 107,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "wing vs brawler": {
+        "W": 116,
+        "D": 0,
+        "L": 12,
+        "refused": 0,
+        "launched": 1069,
+        "hits": 852,
+        "airLostEarly": 8
+      },
+      "v3 vs wing": {
+        "W": 92,
+        "D": 1,
+        "L": 35,
+        "refused": 0,
+        "launched": 526,
+        "hits": 520,
+        "airLostEarly": 93
+      },
+      "wing vs holder": {
+        "W": 101,
+        "D": 0,
+        "L": 27,
+        "refused": 0,
+        "launched": 937,
+        "hits": 809,
+        "airLostEarly": 17
+      }
+    },
+    "paired": {
+      "v3 vs v2": {
+        "W": 51,
+        "D": 9,
+        "L": 4
+      },
+      "wing vs hunter": {
+        "W": 6,
+        "D": 14,
+        "L": 44
+      },
+      "v3 vs random": {
+        "W": 52,
+        "D": 11,
+        "L": 1
+      },
+      "wing vs duo": {
+        "W": 38,
+        "D": 9,
+        "L": 17
+      },
+      "v3 vs brawler": {
+        "W": 54,
+        "D": 10,
+        "L": 0
+      },
+      "v2 vs random": {
+        "W": 62,
+        "D": 2,
+        "L": 0
+      },
+      "v3 vs holder": {
+        "W": 35,
+        "D": 23,
+        "L": 6
+      },
+      "v2 vs brawler": {
+        "W": 64,
+        "D": 0,
+        "L": 0
+      },
+      "v3 vs hunter": {
+        "W": 12,
+        "D": 37,
+        "L": 15
+      },
+      "v2 vs holder": {
+        "W": 63,
+        "D": 1,
+        "L": 0
+      },
+      "v3 vs duo": {
+        "W": 41,
+        "D": 12,
+        "L": 11
+      },
+      "v2 vs hunter": {
+        "W": 61,
+        "D": 3,
+        "L": 0
+      },
+      "wing vs random": {
+        "W": 48,
+        "D": 14,
+        "L": 2
+      },
+      "v2 vs duo": {
+        "W": 5,
+        "D": 11,
+        "L": 48
+      },
+      "wing vs brawler": {
+        "W": 54,
+        "D": 8,
+        "L": 2
+      },
+      "v3 vs wing": {
+        "W": 44,
+        "D": 5,
+        "L": 15
+      },
+      "wing vs holder": {
+        "W": 39,
+        "D": 23,
+        "L": 2
+      }
+    },
+    "issues": {
+      "wing": {
+        "lock": 7
+      }
+    },
+    "families": {
+      "v3 vs v2": {
+        "nature": {
+          "W": 81,
+          "D": 0,
+          "L": 5
+        },
+        "bridge": {
+          "W": 8,
+          "D": 0,
+          "L": 4
+        },
+        "city": {
+          "W": 22,
+          "D": 0,
+          "L": 8
+        }
+      },
+      "wing vs hunter": {
+        "nature": {
+          "W": 22,
+          "D": 0,
+          "L": 64
+        },
+        "bridge": {
+          "W": 1,
+          "D": 0,
+          "L": 11
+        },
+        "city": {
+          "W": 3,
+          "D": 0,
+          "L": 27
+        }
+      },
+      "wing vs house": {
+        "nature": {
+          "W": 236,
+          "D": 0,
+          "L": 108
+        },
+        "city": {
+          "W": 88,
+          "D": 0,
+          "L": 32
+        },
+        "bridge": {
+          "W": 29,
+          "D": 0,
+          "L": 19
+        }
+      },
+      "wing vs common": {
+        "nature": {
+          "W": 297,
+          "D": 0,
+          "L": 133
+        },
+        "city": {
+          "W": 110,
+          "D": 0,
+          "L": 40
+        },
+        "bridge": {
+          "W": 31,
+          "D": 0,
+          "L": 29
+        }
+      },
+      "v3 vs random": {
+        "nature": {
+          "W": 76,
+          "D": 0,
+          "L": 10
+        },
+        "bridge": {
+          "W": 11,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 28,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v3 vs house": {
+        "nature": {
+          "W": 247,
+          "D": 0,
+          "L": 97
+        },
+        "bridge": {
+          "W": 40,
+          "D": 0,
+          "L": 8
+        },
+        "city": {
+          "W": 100,
+          "D": 0,
+          "L": 20
+        }
+      },
+      "v3 vs common": {
+        "nature": {
+          "W": 313,
+          "D": 0,
+          "L": 117
+        },
+        "bridge": {
+          "W": 44,
+          "D": 0,
+          "L": 16
+        },
+        "city": {
+          "W": 124,
+          "D": 0,
+          "L": 26
+        }
+      },
+      "wing vs duo": {
+        "nature": {
+          "W": 61,
+          "D": 0,
+          "L": 25
+        },
+        "city": {
+          "W": 22,
+          "D": 0,
+          "L": 8
+        },
+        "bridge": {
+          "W": 2,
+          "D": 0,
+          "L": 10
+        }
+      },
+      "v3 vs brawler": {
+        "nature": {
+          "W": 76,
+          "D": 0,
+          "L": 10
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v2 vs random": {
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 0
+        },
+        "nature": {
+          "W": 84,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs house": {
+        "bridge": {
+          "W": 48,
+          "D": 0,
+          "L": 0
+        },
+        "nature": {
+          "W": 339,
+          "D": 0,
+          "L": 5
+        },
+        "city": {
+          "W": 119,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v2 vs common": {
+        "bridge": {
+          "W": 53,
+          "D": 0,
+          "L": 7
+        },
+        "nature": {
+          "W": 351,
+          "D": 0,
+          "L": 79
+        },
+        "city": {
+          "W": 123,
+          "D": 0,
+          "L": 27
+        }
+      },
+      "v3 vs holder": {
+        "bridge": {
+          "W": 9,
+          "D": 0,
+          "L": 3
+        },
+        "city": {
+          "W": 25,
+          "D": 0,
+          "L": 5
+        },
+        "nature": {
+          "W": 59,
+          "D": 0,
+          "L": 27
+        }
+      },
+      "v2 vs brawler": {
+        "nature": {
+          "W": 86,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs hunter": {
+        "nature": {
+          "W": 36,
+          "D": 0,
+          "L": 50
+        },
+        "city": {
+          "W": 17,
+          "D": 0,
+          "L": 13
+        },
+        "bridge": {
+          "W": 8,
+          "D": 0,
+          "L": 4
+        }
+      },
+      "v2 vs holder": {
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        },
+        "nature": {
+          "W": 86,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 29,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v3 vs duo": {
+        "bridge": {
+          "W": 4,
+          "D": 0,
+          "L": 8
+        },
+        "nature": {
+          "W": 66,
+          "D": 0,
+          "L": 20
+        },
+        "city": {
+          "W": 24,
+          "D": 0,
+          "L": 6
+        }
+      },
+      "v2 vs hunter": {
+        "nature": {
+          "W": 83,
+          "D": 0,
+          "L": 3
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 12,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "wing vs random": {
+        "nature": {
+          "W": 71,
+          "D": 0,
+          "L": 15
+        },
+        "city": {
+          "W": 29,
+          "D": 0,
+          "L": 1
+        },
+        "bridge": {
+          "W": 10,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs duo": {
+        "nature": {
+          "W": 12,
+          "D": 0,
+          "L": 74
+        },
+        "city": {
+          "W": 4,
+          "D": 0,
+          "L": 26
+        },
+        "bridge": {
+          "W": 5,
+          "D": 0,
+          "L": 7
+        }
+      },
+      "wing vs brawler": {
+        "nature": {
+          "W": 79,
+          "D": 0,
+          "L": 7
+        },
+        "city": {
+          "W": 30,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 5
+        }
+      },
+      "v3 vs wing": {
+        "city": {
+          "W": 19,
+          "D": 1,
+          "L": 10
+        },
+        "nature": {
+          "W": 64,
+          "D": 0,
+          "L": 22
+        },
+        "bridge": {
+          "W": 9,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "wing vs holder": {
+        "city": {
+          "W": 26,
+          "D": 0,
+          "L": 4
+        },
+        "nature": {
+          "W": 64,
+          "D": 0,
+          "L": 22
+        },
+        "bridge": {
+          "W": 11,
+          "D": 0,
+          "L": 1
+        }
+      }
+    }
+  },
+  "repeat": {
+    "verified": 576,
+    "maps": {
+      "city": 8,
+      "nature": 39,
+      "bridge": 1
+    },
+    "totals": {
+      "v3 vs v2": {
+        "W": 94,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 1005,
+        "hits": 937,
+        "airLostEarly": 0
+      },
+      "v3 vs hunter": {
+        "W": 57,
+        "D": 0,
+        "L": 39,
+        "refused": 0,
+        "launched": 455,
+        "hits": 448,
+        "airLostEarly": 40
+      },
+      "v3 vs house": {
+        "W": 296,
+        "D": 0,
+        "L": 88,
+        "refused": 0,
+        "launched": 2244,
+        "hits": 2190,
+        "airLostEarly": 71
+      },
+      "v3 vs common": {
+        "W": 370,
+        "D": 0,
+        "L": 110,
+        "refused": 0,
+        "launched": 2545,
+        "hits": 2489,
+        "airLostEarly": 167
+      },
+      "v3 vs brawler": {
+        "W": 81,
+        "D": 0,
+        "L": 15,
+        "refused": 0,
+        "launched": 639,
+        "hits": 614,
+        "airLostEarly": 8
+      },
+      "v3 vs duo": {
+        "W": 74,
+        "D": 0,
+        "L": 22,
+        "refused": 0,
+        "launched": 301,
+        "hits": 299,
+        "airLostEarly": 96
+      },
+      "v3 vs holder": {
+        "W": 74,
+        "D": 0,
+        "L": 22,
+        "refused": 0,
+        "launched": 639,
+        "hits": 630,
+        "airLostEarly": 9
+      },
+      "v3 vs random": {
+        "W": 84,
+        "D": 0,
+        "L": 12,
+        "refused": 0,
+        "launched": 511,
+        "hits": 498,
+        "airLostEarly": 14
+      }
+    },
+    "paired": {
+      "v3 vs v2": {
+        "W": 46,
+        "D": 2,
+        "L": 0
+      },
+      "v3 vs hunter": {
+        "W": 18,
+        "D": 21,
+        "L": 9
+      },
+      "v3 vs brawler": {
+        "W": 34,
+        "D": 13,
+        "L": 1
+      },
+      "v3 vs duo": {
+        "W": 34,
+        "D": 6,
+        "L": 8
+      },
+      "v3 vs holder": {
+        "W": 29,
+        "D": 16,
+        "L": 3
+      },
+      "v3 vs random": {
+        "W": 36,
+        "D": 12,
+        "L": 0
+      }
+    },
+    "issues": {},
+    "families": {
+      "v3 vs v2": {
+        "city": {
+          "W": 14,
+          "D": 0,
+          "L": 2
+        },
+        "nature": {
+          "W": 78,
+          "D": 0,
+          "L": 0
+        },
+        "bridge": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs hunter": {
+        "nature": {
+          "W": 45,
+          "D": 0,
+          "L": 33
+        },
+        "bridge": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        },
+        "city": {
+          "W": 10,
+          "D": 0,
+          "L": 6
+        }
+      },
+      "v3 vs house": {
+        "nature": {
+          "W": 236,
+          "D": 0,
+          "L": 76
+        },
+        "city": {
+          "W": 53,
+          "D": 0,
+          "L": 11
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 1
+        }
+      },
+      "v3 vs common": {
+        "nature": {
+          "W": 297,
+          "D": 0,
+          "L": 93
+        },
+        "city": {
+          "W": 66,
+          "D": 0,
+          "L": 14
+        },
+        "bridge": {
+          "W": 7,
+          "D": 0,
+          "L": 3
+        }
+      },
+      "v3 vs brawler": {
+        "city": {
+          "W": 15,
+          "D": 0,
+          "L": 1
+        },
+        "nature": {
+          "W": 64,
+          "D": 0,
+          "L": 14
+        },
+        "bridge": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs duo": {
+        "city": {
+          "W": 13,
+          "D": 0,
+          "L": 3
+        },
+        "nature": {
+          "W": 61,
+          "D": 0,
+          "L": 17
+        },
+        "bridge": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v3 vs holder": {
+        "nature": {
+          "W": 59,
+          "D": 0,
+          "L": 19
+        },
+        "bridge": {
+          "W": 1,
+          "D": 0,
+          "L": 1
+        },
+        "city": {
+          "W": 14,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v3 vs random": {
+        "city": {
+          "W": 14,
+          "D": 0,
+          "L": 2
+        },
+        "nature": {
+          "W": 68,
+          "D": 0,
+          "L": 10
+        },
+        "bridge": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      }
+    }
+  },
+  "cityReplayMap": {
+    "verified": 6,
+    "maps": {
+      "city": 1
+    },
+    "totals": {
+      "v2 vs duo": {
+        "W": 0,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "v2 vs common": {
+        "W": 0,
+        "D": 0,
+        "L": 2,
+        "refused": 0,
+        "launched": 0,
+        "hits": 0,
+        "airLostEarly": 0
+      },
+      "wing vs duo": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 1,
+        "launched": 8,
+        "hits": 8,
+        "airLostEarly": 2
+      },
+      "wing vs common": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 1,
+        "launched": 8,
+        "hits": 8,
+        "airLostEarly": 2
+      },
+      "v3 vs duo": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 2
+      },
+      "v3 vs common": {
+        "W": 2,
+        "D": 0,
+        "L": 0,
+        "refused": 0,
+        "launched": 7,
+        "hits": 7,
+        "airLostEarly": 2
+      }
+    },
+    "paired": {
+      "v2 vs duo": {
+        "W": 0,
+        "D": 0,
+        "L": 1
+      },
+      "wing vs duo": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      },
+      "v3 vs duo": {
+        "W": 1,
+        "D": 0,
+        "L": 0
+      }
+    },
+    "issues": {
+      "wing": {
+        "lock": 1
+      }
+    },
+    "families": {
+      "v2 vs duo": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "v2 vs common": {
+        "city": {
+          "W": 0,
+          "D": 0,
+          "L": 2
+        }
+      },
+      "wing vs duo": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "wing vs common": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs duo": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      },
+      "v3 vs common": {
+        "city": {
+          "W": 2,
+          "D": 0,
+          "L": 0
+        }
+      }
+    }
+  }
+}
